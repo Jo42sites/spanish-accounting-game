@@ -3,7 +3,6 @@ import json
 import os
 import re
 import secrets
-import sqlite3
 import unicodedata
 import uuid
 from datetime import date, datetime, time, timedelta, timezone
@@ -14,7 +13,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from db import get_connection, init_db
+from db import get_connection, init_db, is_integrity_error
 from questions import CATEGORY_LABELS, generate_questions
 from slack import send_daily_message
 
@@ -270,7 +269,8 @@ def get_or_create_daily_set(connection, challenge_date):
         return json.loads(row["questions_json"])
     questions = generate_questions("daily-" + challenge_date, 10)
     connection.execute(
-        "INSERT OR IGNORE INTO daily_sets (challenge_date, questions_json, created_at) VALUES (?, ?, ?)",
+        "INSERT INTO daily_sets (challenge_date, questions_json, created_at) VALUES (?, ?, ?) "
+        "ON CONFLICT (challenge_date) DO NOTHING",
         (challenge_date, json.dumps(questions, ensure_ascii=False), iso_now()),
     )
     row = connection.execute(
@@ -306,8 +306,10 @@ def create_player(payload: PlayerCreate):
                 """,
                 (player_id, nickname, nickname_key, hash_token(token), created_at),
             )
-        except sqlite3.IntegrityError:
-            raise HTTPException(status_code=409, detail="Ese nombre ya está en uso. Elige otro.")
+        except Exception as error:
+            if is_integrity_error(error):
+                raise HTTPException(status_code=409, detail="Ese nombre ya está en uso. Elige otro.")
+            raise
 
     return {
         "player": {"id": player_id, "nickname": nickname},

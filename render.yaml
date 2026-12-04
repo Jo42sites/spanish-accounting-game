@@ -2,19 +2,15 @@ services:
   - type: web
     name: cuadra-api
     runtime: python
-    plan: starter
+    plan: free
     rootDir: server
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     autoDeploy: true
-    disk:
-      name: cuadra-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
-      - key: DATABASE_PATH
-        value: /var/data/cuadra.db
+      - key: DATABASE_URL
+        sync: false
       - key: FRONTEND_ORIGINS
         value: https://jo42sites.github.io
       - key: PUBLIC_GAME_URL

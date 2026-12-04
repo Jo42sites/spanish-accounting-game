@@ -62,11 +62,14 @@ El backend permite por defecto los orígenes `localhost:5500` y
 
 ## Despliegue del backend
 
-El repositorio incluye un Blueprint de Render en `render.yaml`.
+El repositorio incluye un Blueprint de Render en `render.yaml`. Usa un plan
+gratuito de Render y una base Postgres gratuita de Neon, sin disco persistente.
 
-1. Crea un **Blueprint** en Render desde este repositorio.
-2. Revisa el plan y el disco persistente. SQLite necesita el disco `/var/data`.
-3. Configura las variables:
+1. Crea una base **Neon Postgres** gratuita y copia su `DATABASE_URL` con
+   `sslmode=require`.
+2. Crea un **Blueprint** en Render desde este repositorio.
+3. Define:
+   - `DATABASE_URL`: cadena de conexión de Neon.
    - `SLACK_WEBHOOK_URL`: webhook de Slack. No la pongas en el frontend.
    - `SLACK_ADMIN_TOKEN`: se genera automáticamente en el Blueprint.
    - `FRONTEND_ORIGINS`: `https://jo42sites.github.io`.
@@ -83,7 +86,7 @@ El repositorio incluye un Blueprint de Render en `render.yaml`.
 Si usas otro proveedor, sirve `server/` con Python 3.9+ y define al menos:
 
 ```text
-DATABASE_PATH
+DATABASE_URL
 FRONTEND_ORIGINS
 PUBLIC_GAME_URL
 APP_TIMEZONE=Europe/Madrid
@@ -91,7 +94,8 @@ SLACK_WEBHOOK_URL
 SLACK_ADMIN_TOKEN
 ```
 
-La API usa HTTPS, CORS restringido, tokens anónimos y SQLite con WAL.
+La API usa HTTPS, CORS restringido, tokens anónimos y Postgres gestionado. En
+local, si no defines `DATABASE_URL`, usa SQLite con WAL.
 
 ## Reto diario y Slack
 
