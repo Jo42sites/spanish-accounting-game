@@ -9,7 +9,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from typing import List, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -65,8 +65,13 @@ class AnswerSubmit(BaseModel):
     duration_ms: int = Field(default=0, ge=0, le=3600000)
 
 
+class DailyStart(BaseModel):
+    lang: str = "es"
+
+
 class ChallengeCreate(BaseModel):
     mode: str = "sprint"
+    lang: str = "es"
 
 
 def utc_now() -> datetime:
@@ -260,22 +265,23 @@ def challenge_leaderboard_rows(connection, code):
     ).fetchall()
 
 
-def get_or_create_daily_set(connection, challenge_date):
+def get_or_create_daily_set(connection, challenge_date, lang="es"):
+    set_key = challenge_date if lang != "en" else challenge_date + "|en"
     row = connection.execute(
         "SELECT questions_json FROM daily_sets WHERE challenge_date = ?",
-        (challenge_date,),
+        (set_key,),
     ).fetchone()
     if row is not None:
         return json.loads(row["questions_json"])
-    questions = generate_questions("daily-" + challenge_date, 10)
+    questions = generate_questions("daily-" + set_key, 10, lang)
     connection.execute(
         "INSERT INTO daily_sets (challenge_date, questions_json, created_at) VALUES (?, ?, ?) "
         "ON CONFLICT (challenge_date) DO NOTHING",
-        (challenge_date, json.dumps(questions, ensure_ascii=False), iso_now()),
+        (set_key, json.dumps(questions, ensure_ascii=False), iso_now()),
     )
     row = connection.execute(
         "SELECT questions_json FROM daily_sets WHERE challenge_date = ?",
-        (challenge_date,),
+        (set_key,),
     ).fetchone()
     return json.loads(row["questions_json"])
 
@@ -444,7 +450,9 @@ def daily_status(player=Depends(current_player)):
 
 
 @app.post("/api/daily/start")
-def daily_start(player=Depends(current_player)):
+def daily_start(payload: DailyStart = Body(default=DailyStart()), player=Depends(current_player)):
+    if payload.lang not in ("es", "en"):
+        raise HTTPException(status_code=422, detail="Idioma no válido.")
     target_date = today_local()
     with get_connection() as connection:
         existing = connection.execute(
@@ -454,10 +462,10 @@ def daily_start(player=Depends(current_player)):
         if existing and existing["submitted"]:
             raise HTTPException(
                 status_code=409,
-                detail={"code": "daily_completed", "message": "Ya has completado el reto de hoy."},
+                detail={"code": "daily_completed", "message": "You have already completed today's challenge." if payload.lang == "en" else "Ya has completado el reto de hoy."},
             )
         if existing is None:
-            questions = get_or_create_daily_set(connection, target_date)
+            questions = get_or_create_daily_set(connection, target_date, payload.lang)
             session_id = secrets.token_urlsafe(24)
             connection.execute(
                 """
@@ -538,6 +546,8 @@ def daily_submit(payload: AnswerSubmit, player=Depends(current_player)):
 def create_challenge(payload: ChallengeCreate, player=Depends(current_player)):
     if payload.mode not in MODE_COUNTS:
         raise HTTPException(status_code=422, detail="Modo no válido.")
+    if payload.lang not in ("es", "en"):
+        raise HTTPException(status_code=422, detail="Idioma no válido.")
     total = MODE_COUNTS[payload.mode]
     with get_connection() as connection:
         for _ in range(20):
@@ -551,7 +561,7 @@ def create_challenge(payload: ChallengeCreate, player=Depends(current_player)):
         else:
             raise HTTPException(status_code=500, detail="No se pudo generar el código del reto.")
 
-        questions = generate_questions("challenge-" + code, total)
+        questions = generate_questions("challenge-" + code, total, payload.lang)
         connection.execute(
             """
             INSERT INTO challenges (code, creator_id, mode, total, questions_json, created_at)

@@ -380,11 +380,169 @@ GENERATORS = {
 }
 
 
-def generate_questions(seed, count=10):
+ENGLISH_BANK = {
+    "marco": [
+        {
+            "diff": "Fácil",
+            "q": "Which royal decree approves the Spanish General Accounting Plan currently in force?",
+            "options": ["Royal Decree 1514/2007", "Royal Decree 1643/1990", "Law 43/1995 on Corporate Income Tax", "Royal Decree 1515/2007"],
+            "answer": 0,
+            "explain": "The current PGC was approved by Royal Decree 1514/2007. Royal Decree 1515/2007 approves the PGC for SMEs.",
+        },
+        {
+            "diff": "Fácil",
+            "q": "What is the fundamental equation of the balance sheet?",
+            "options": ["Assets = Equity + Liabilities", "Assets = Income − Expenses", "Equity = Assets + Liabilities", "Current assets = Current liabilities"],
+            "answer": 0,
+            "explain": "The balance sheet always balances: everything the company owns (assets) is financed by equity or liabilities.",
+        },
+        {
+            "diff": "Media",
+            "q": "Which of the following is NOT an accounting principle in the PGC?",
+            "options": ["Accrual (devengo)", "Prudence (prudencia)", "Going concern (empresa en funcionamiento)", "Stock market capitalisation"],
+            "answer": 3,
+            "explain": "The PGC includes going concern, accrual, consistency, prudence, non-offsetting and materiality. Stock market capitalisation is not an accounting principle.",
+        },
+        {
+            "diff": "Fácil",
+            "q": "Under the accrual principle, when should revenue be recognised?",
+            "options": ["When cash is received", "When the economic event generating it occurs, even if cash has not been received", "Only at year-end", "When Form 303 is filed"],
+            "answer": 1,
+            "explain": "Accrual focuses on when the right or obligation arises, not on when cash is collected or paid.",
+        },
+    ],
+    "asientos": [
+        {
+            "diff": "Media",
+            "q": "Goods are purchased on credit for €1,000 plus 21% VAT. What is the correct entry?",
+            "options": ["Debit 600 for €1,210 / Credit 400 for €1,210", "Debit 600 for €1,000 and 472 for €210 / Credit 400 for €1,210", "Debit 400 for €1,210 / Credit 700 for €1,000 and 477 for €210", "Debit 600 for €1,000 / Credit 400 for €1,000"],
+            "answer": 1,
+            "explain": "The purchase is recorded at its net amount in account 600 and input VAT in 472. The total payable is credited to 400.",
+        },
+        {
+            "diff": "Media",
+            "q": "Goods are sold on credit for €2,000 plus 21% VAT. What is the correct entry?",
+            "options": ["Debit 430 Trade receivables €2,420 / Credit 700 Sales €2,000 and 477 Output VAT €420", "Debit 430 Trade receivables €2,000 / Credit 700 Sales €2,000", "Debit 700 Sales €2,420 / Credit 430 Trade receivables €2,420", "Debit 430 Trade receivables €2,420 / Credit 700 Sales €2,420"],
+            "answer": 0,
+            "explain": "The customer owes €2,420; the company recognises €2,000 of sales and €420 of output VAT.",
+        },
+        {
+            "diff": "Fácil",
+            "q": "€1,210 is collected from a customer by bank transfer. What is the entry?",
+            "options": ["Debit 430 Trade receivables / Credit 572 Bank", "Debit 572 Bank / Credit 430 Trade receivables", "Debit 570 Cash / Credit 700 Sales", "Debit 572 Bank / Credit 400 Suppliers"],
+            "answer": 1,
+            "explain": "Cash enters the bank (debit 572) and the receivable from the customer is cancelled (credit 430).",
+        },
+        {
+            "diff": "Media",
+            "q": "A computer is purchased for €1,500 plus €315 VAT, paid by bank. Where is the equipment recorded?",
+            "options": ["Debit 600 Purchases €1,815 / Credit 572 Bank €1,815", "Debit 217 Computer equipment €1,500 and 472 Input VAT €315 / Credit 572 Bank €1,815", "Debit 572 Bank €1,815 / Credit 217 Equipment €1,500 and 477 Output VAT €315", "Debit 217 Equipment €1,815 / Credit 572 Bank €1,815"],
+            "answer": 1,
+            "explain": "The computer is property, plant and equipment recorded in account 217. Input VAT is separated into 472.",
+        },
+    ],
+    "iva": [
+        {
+            "diff": "Fácil",
+            "q": "What is the standard VAT rate in Spain?",
+            "options": ["4%", "10%", "21%", "25%"],
+            "answer": 2,
+            "explain": "The standard rate is 21%. There are reduced rates of 10% and 4%, and some operations are exempt.",
+        },
+        {
+            "diff": "Media",
+            "q": "For the company, input VAT on a purchase is...",
+            "options": ["An expense", "Income", "An asset (tax credit)", "A liability"],
+            "answer": 2,
+            "explain": "If deductible, input VAT is recorded as a right against the tax authority (472), not as an expense.",
+        },
+        {
+            "diff": "Media",
+            "q": "Output VAT on sales represents, for the company...",
+            "options": ["An asset", "A liability", "An expense", "Equity"],
+            "answer": 1,
+            "explain": "The company collects VAT on behalf of the tax authority: it is a liability (477) until the VAT return is settled.",
+        },
+        {
+            "diff": "Media",
+            "q": "In the quarter, output VAT is €5,000 and input VAT is €3,500. What is the VAT settlement result?",
+            "options": ["€1,500 payable", "€1,500 refundable", "€8,500 payable", "€0"],
+            "answer": 0,
+            "explain": "Deductible input VAT is subtracted from output VAT: 5,000 − 3,500 = €1,500.",
+        },
+    ],
+    "cierre": [
+        {
+            "diff": "Media",
+            "q": "What is the straight-line depreciation formula?",
+            "options": ["Acquisition cost / useful life", "(Acquisition cost − residual value) / useful life", "(Acquisition cost + residual value) × useful life", "Acquisition cost × VAT rate"],
+            "answer": 1,
+            "explain": "Straight-line depreciation spreads the depreciable amount — cost less residual value — evenly over the useful life.",
+        },
+        {
+            "diff": "Media",
+            "q": "What is the entry for annual depreciation of property, plant and equipment?",
+            "options": ["Debit 281 Accumulated depreciation / Credit 681 Depreciation", "Debit 681 Depreciation / Credit 281 Accumulated depreciation", "Debit 217 Equipment / Credit 572 Bank", "Debit 681 Depreciation / Credit 572 Bank"],
+            "answer": 1,
+            "explain": "Depreciation is an expense (debit 681) and is accumulated as a reduction of the asset (credit 281).",
+        },
+        {
+            "diff": "Fácil",
+            "q": "A company has income of €100,000 and expenses of €80,000. What is profit before tax?",
+            "options": ["€20,000 profit", "€20,000 loss", "€180,000 profit", "€80,000 profit"],
+            "answer": 0,
+            "explain": "Profit = income − expenses = 100,000 − 80,000 = €20,000 profit before tax.",
+        },
+        {
+            "diff": "Media",
+            "q": "To which account are income and expenses transferred at the end of the year?",
+            "options": ["100 Share capital", "129 Profit or loss for the year", "113 Voluntary reserves", "570 Cash"],
+            "answer": 1,
+            "explain": "Account 129 holds the result for the year. Groups 6 and 7 are closed against it in the closing entries.",
+        },
+    ],
+    "analisis": [
+        {
+            "diff": "Media",
+            "q": "How is working capital calculated?",
+            "options": ["Current assets − Current liabilities", "Total assets − Total liabilities", "Equity − Current liabilities", "Income − Expenses"],
+            "answer": 0,
+            "explain": "Working capital is the part of current assets financed with long-term funds.",
+        },
+        {
+            "diff": "Fácil",
+            "q": "What does the current ratio measure?",
+            "options": ["Current assets / Current liabilities", "Liabilities / Equity", "Profit / Sales", "Non-current assets / Total assets"],
+            "answer": 0,
+            "explain": "The current ratio compares short-term assets with short-term liabilities.",
+        },
+        {
+            "diff": "Fácil",
+            "q": "Which of these is a non-current asset?",
+            "options": ["Trade receivables", "Inventories", "Machinery", "Cash"],
+            "answer": 2,
+            "explain": "Machinery is property, plant and equipment and belongs to non-current assets.",
+        },
+        {
+            "diff": "Alta",
+            "q": "The debt ratio is Liabilities / Total assets. If it is 0.60, it means...",
+            "options": ["60% of assets are financed with debt", "60% of profits are paid as dividends", "The company has 60% liquidity", "Equity is 60% of assets"],
+            "answer": 0,
+            "explain": "At 0.60, 60% of assets are financed by liabilities and 40% by equity.",
+        },
+    ],
+}
+
+
+def generate_questions(seed, count=10, lang="es"):
     rng = random.Random(seed)
-    buckets = {category: list(functions) for category, functions in GENERATORS.items()}
-    for functions in buckets.values():
-        rng.shuffle(functions)
+    if lang == "en":
+        buckets = {category: list(questions) for category, questions in ENGLISH_BANK.items()}
+    else:
+        buckets = {category: list(functions) for category, functions in GENERATORS.items()}
+
+    for bucket in buckets.values():
+        rng.shuffle(bucket)
 
     selected = []
     while len(selected) < count:
@@ -393,7 +551,12 @@ def generate_questions(seed, count=10):
             if len(selected) >= count:
                 break
             if buckets[category]:
-                selected.append(buckets[category].pop()(rng))
+                item = buckets[category].pop()
+                if lang == "en":
+                    item = dict(item, cat=category)
+                else:
+                    item = item(rng)
+                selected.append(item)
                 added = True
         if not added:
             break
@@ -402,3 +565,4 @@ def generate_questions(seed, count=10):
     for index, question in enumerate(selected):
         question["id"] = f"{seed}-{index + 1}"
     return selected
+

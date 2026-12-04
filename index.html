@@ -1424,6 +1424,12 @@
 
   .progress-btn { position: relative; }
 
+  .lang-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+
   .progress-icon {
     font-family: var(--font-mono);
     font-size: 14px;
@@ -2212,17 +2218,18 @@
     <div class="brand-mark" aria-hidden="true"><span class="brand-mark-t">Σ</span></div>
     <div>
       <div class="brand-name">CUADRA<span>.</span></div>
-      <div class="brand-sub">Contabilidad española</div>
+      <div class="brand-sub" data-i18n="brand.sub">Contabilidad española</div>
     </div>
   </div>
   <div class="top-actions">
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
     <button class="icon-btn" id="leagueBtn" type="button" aria-haspopup="dialog" aria-label="Liga" hidden>
       <span class="progress-icon" aria-hidden="true">▤</span>
-      <span class="icon-btn-label">Liga</span>
+      <span class="icon-btn-label" data-i18n="nav.league">Liga</span>
     </button>
     <button class="icon-btn progress-btn" id="progressBtn" type="button" aria-haspopup="dialog" aria-label="Progreso">
       <span class="progress-icon" aria-hidden="true">◔</span>
-      <span class="icon-btn-label">Progreso</span>
+      <span class="icon-btn-label" data-i18n="nav.progress">Progreso</span>
       <span class="progress-badge" id="progressBadge" hidden>0</span>
     </button>
     <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sonido: desactivar">
@@ -2236,67 +2243,67 @@
   <section class="screen" id="startView">
     <div class="start-grid">
       <div class="hero">
-        <p class="eyebrow"><span class="eyebrow-line"></span> PGC 2007 · Repaso interactivo</p>
-        <h1>Tu criterio contable, <em>a prueba.</em></h1>
-        <p class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="hero.eyebrow">PGC 2007 · Repaso interactivo</span></p>
+        <h1 data-i18n-html="hero.title">Tu criterio contable, <em>a prueba.</em></h1>
+        <p class="hero-copy" data-i18n="hero.copy">
           Asientos, IVA, amortizaciones y análisis financiero. Elige tu ritmo, encadena aciertos
           y aprende con cada explicación. Sin apuntes: solo tú y el debe y el haber.
         </p>
 
         <div class="hero-meta" aria-label="Contenido del juego">
-          <div><strong>40</strong><span>preguntas</span></div>
-          <div><strong>5</strong><span>áreas</span></div>
-          <div><strong>3</strong><span>modos</span></div>
-          <div><strong>∞</strong><span>partidas</span></div>
+          <div><strong>40</strong><span data-i18n="meta.questions">preguntas</span></div>
+          <div><strong>5</strong><span data-i18n="meta.areas">áreas</span></div>
+          <div><strong>3</strong><span data-i18n="meta.modes">modos</span></div>
+          <div><strong>∞</strong><span data-i18n="meta.games">partidas</span></div>
         </div>
 
         <div class="ledger-preview" aria-hidden="true">
-          <div class="ledger-top"><span>Asiento modelo</span><span>Nº 001</span></div>
-          <div class="ledger-row"><span>600 Compras de mercaderías</span><span>1.000,00</span></div>
-          <div class="ledger-row"><span>472 HP, IVA soportado</span><span>210,00</span></div>
-          <div class="ledger-row credit"><span>400 Proveedores</span><span>1.210,00</span></div>
-          <div class="ledger-foot"><span>DEBE</span><span>HABER</span></div>
+          <div class="ledger-top"><span data-i18n="ledger.title">Asiento modelo</span><span>Nº 001</span></div>
+          <div class="ledger-row"><span data-i18n="ledger.account1">600 Compras de mercaderías</span><span>1.000,00</span></div>
+          <div class="ledger-row"><span data-i18n="ledger.account2">472 HP, IVA soportado</span><span>210,00</span></div>
+          <div class="ledger-row credit"><span data-i18n="ledger.account3">400 Proveedores</span><span>1.210,00</span></div>
+          <div class="ledger-foot"><span data-i18n="ledger.debit">DEBE</span><span data-i18n="ledger.credit">HABER</span></div>
           <div class="stamp">CUADRA</div>
         </div>
       </div>
 
       <aside class="play-panel" aria-label="Configuración de la partida">
         <div class="panel-top">
-          <span class="panel-kicker">Prepara tu partida</span>
-          <span class="live-pill">Listo</span>
+          <span class="panel-kicker" data-i18n="panel.kicker">Prepara tu partida</span>
+          <span class="live-pill" data-i18n="panel.ready">Listo</span>
         </div>
 
         <div class="modes" id="modes" role="radiogroup" aria-label="Elige un modo de juego">
           <button class="mode-option is-selected" type="button" role="radio" aria-checked="true" data-mode="sprint">
             <span class="mode-radio" aria-hidden="true"></span>
             <span class="mode-body">
-              <span class="mode-name">Sprint</span>
-              <span class="mode-desc">10 preguntas · 25 s por pregunta</span>
+              <span class="mode-name" data-i18n="mode.sprint.name">Sprint</span>
+              <span class="mode-desc" data-i18n="mode.sprint.desc">10 preguntas · 25 s por pregunta</span>
             </span>
-            <span class="mode-mult">×1</span>
+            <span class="mode-mult" data-i18n="mode.sprint.mult">×1</span>
           </button>
           <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="examen">
             <span class="mode-radio" aria-hidden="true"></span>
             <span class="mode-body">
-              <span class="mode-name">Examen</span>
-              <span class="mode-desc">15 preguntas · 30 s por pregunta</span>
+              <span class="mode-name" data-i18n="mode.exam.name">Examen</span>
+              <span class="mode-desc" data-i18n="mode.exam.desc">15 preguntas · 30 s por pregunta</span>
             </span>
-            <span class="mode-mult">×1,25</span>
+            <span class="mode-mult" data-i18n="mode.exam.mult">×1,25</span>
           </button>
           <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="experto">
             <span class="mode-radio" aria-hidden="true"></span>
             <span class="mode-body">
-              <span class="mode-name">Experto</span>
-              <span class="mode-desc">20 preguntas · 15 s por pregunta</span>
+              <span class="mode-name" data-i18n="mode.expert.name">Experto</span>
+              <span class="mode-desc" data-i18n="mode.expert.desc">20 preguntas · 15 s por pregunta</span>
             </span>
-            <span class="mode-mult">×1,5</span>
+            <span class="mode-mult" data-i18n="mode.expert.mult">×1,5</span>
           </button>
         </div>
 
         <div class="review-callout is-empty" id="reviewCallout">
           <div class="review-callout-icon" aria-hidden="true">↻</div>
           <div class="review-callout-copy">
-            <span>Repaso de hoy</span>
+            <span data-i18n="review.kicker">Repaso de hoy</span>
             <strong id="reviewCalloutTitle">Todo al día</strong>
           </div>
           <button class="review-callout-btn" id="reviewBtn" type="button" disabled>Repasar</button>
@@ -2305,7 +2312,7 @@
         <button class="daily-card" id="dailyCard" type="button" hidden>
           <span class="daily-card-icon" aria-hidden="true">★</span>
           <span class="daily-card-copy">
-            <span>Reto diario</span>
+            <span data-i18n="daily.kicker">Reto diario</span>
             <strong id="dailyTitle">Cargando…</strong>
           </span>
           <span class="daily-card-cta" id="dailyCta">Jugar →</span>
@@ -2320,7 +2327,7 @@
           <span id="startBtnLabel">Empezar sprint</span>
           <span class="start-arrow" aria-hidden="true">→</span>
         </button>
-        <p class="panel-note">
+        <p class="panel-note" data-i18n="panel.note">
           Cada partida baraja preguntas, cifras y opciones. Los comodines se agotan al usarlos.
         </p>
       </aside>
@@ -2330,13 +2337,13 @@
   <section class="screen" id="gameView" hidden="">
     <div class="game-top">
       <div class="game-top-left">
-        <button class="back-btn" id="backBtn" type="button">← Inicio</button>
+        <button class="back-btn" id="backBtn" type="button" data-i18n="game.home">← Inicio</button>
         <span class="mode-badge" id="modeBadge">Sprint</span>
       </div>
       <div class="game-top-right">
         <span class="streak-chip" id="streakChip" aria-label="Racha actual: 0">
           <span class="streak-flame" aria-hidden="true">▲</span>
-          <span>Racha</span>
+          <span data-i18n="game.streak">Racha</span>
           <strong id="streakValue">0</strong>
         </span>
       </div>
@@ -2344,8 +2351,8 @@
 
     <div class="hud">
       <div class="hud-meta">
-        <span>Pregunta <strong id="counter">1 / 10</strong></span>
-        <span>Puntos <strong class="score-value" id="scoreValue">0</strong></span>
+        <span><span data-i18n="game.questionLabel">Pregunta</span> <strong id="counter">1 / 10</strong></span>
+        <span><span data-i18n="game.pointsLabel">Puntos</span> <strong class="score-value" id="scoreValue">0</strong></span>
       </div>
       <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
     </div>
@@ -2366,7 +2373,7 @@
       <div class="options" id="options" role="group" aria-labelledby="questionText"></div>
 
       <div class="lifelines" aria-label="Comodines">
-        <span class="lifelines-label">Comodines</span>
+        <span class="lifelines-label" data-i18n="game.lifelines">Comodines</span>
         <button class="lifeline" id="fiftyBtn" type="button" aria-label="Usar comodín 50 por 50">
           <span class="lifeline-icon" aria-hidden="true">½</span> 50:50
         </button>
@@ -2374,7 +2381,7 @@
           <span class="lifeline-icon" aria-hidden="true">+</span> 10 s
         </button>
         <button class="lifeline" id="skipBtn" type="button" aria-label="Saltar esta pregunta">
-          <span class="lifeline-icon" aria-hidden="true">↷</span> Saltar
+          <span class="lifeline-icon" aria-hidden="true">↷</span> <span data-i18n="game.skip">Saltar</span>
         </button>
       </div>
 
@@ -2387,15 +2394,15 @@
           </div>
           <p class="feedback-copy" id="feedbackCopy"></p>
           <div class="explain">
-            <strong>Por qué</strong>
+            <strong data-i18n="game.why">Por qué</strong>
             <span id="explainText"></span>
           </div>
         </div>
-        <button class="next-btn" id="nextBtn" type="button">Siguiente <span aria-hidden="true">→</span></button>
+        <button class="next-btn" id="nextBtn" type="button"><span data-i18n="game.next">Siguiente</span> <span aria-hidden="true">→</span></button>
       </div>
     </article>
 
-    <p class="hint-key">Atajos: <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> para continuar</p>
+    <p class="hint-key" data-i18n-html="game.shortcuts">Atajos: <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> para continuar</p>
   </section>
 
   <section class="screen" id="resultView" hidden="">
@@ -2404,14 +2411,14 @@
         <div class="result-ring" id="resultRing" style="--pct: 0">
           <div class="result-ring-inner">
             <strong id="resultPct">0%</strong>
-            <span>aciertos</span>
+            <span data-i18n="result.accuracy">aciertos</span>
           </div>
         </div>
         <div class="result-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Partida finalizada</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="result.finished">Partida finalizada</span></p>
           <h2 class="result-rank" id="resultRank">Aprendiz de asientos</h2>
           <p class="result-msg" id="resultMsg"></p>
-          <div class="new-record" id="newRecord" hidden="">★ Nuevo récord personal</div>
+          <div class="new-record" id="newRecord" hidden="" data-i18n="result.newRecord">★ Nuevo récord personal</div>
         </div>
       </div>
 
@@ -2420,19 +2427,19 @@
       <div class="remote-summary" id="remoteSummary" hidden></div>
 
       <div class="result-actions">
-        <button class="btn-primary" id="replayBtn" type="button">Jugar otra vez</button>
-        <button class="btn-secondary" id="changeModeBtn" type="button">Cambiar modo</button>
-        <button class="btn-secondary" id="shareBtn" type="button">Compartir tarjeta</button>
-        <button class="btn-secondary" id="submitScoreBtn" type="button" hidden>Publicar en la liga</button>
-        <button class="btn-secondary" id="createChallengeBtn" type="button" hidden>Crear reto</button>
-        <button class="btn-secondary" id="resultProgressBtn" type="button">Ver progreso</button>
+        <button class="btn-primary" id="replayBtn" type="button" data-i18n="result.replay">Jugar otra vez</button>
+        <button class="btn-secondary" id="changeModeBtn" type="button" data-i18n="result.changeMode">Cambiar modo</button>
+        <button class="btn-secondary" id="shareBtn" type="button" data-i18n="result.share">Compartir tarjeta</button>
+        <button class="btn-secondary" id="submitScoreBtn" type="button" hidden data-i18n="result.publish">Publicar en la liga</button>
+        <button class="btn-secondary" id="createChallengeBtn" type="button" hidden data-i18n="result.createChallenge">Crear reto</button>
+        <button class="btn-secondary" id="resultProgressBtn" type="button" data-i18n="result.viewProgress">Ver progreso</button>
       </div>
 
       <div class="achievements-unlocked" id="newAchievements" hidden>
         <div class="section-head">
           <div>
-            <p class="eyebrow">Logros</p>
-            <h3>Nuevos sellos</h3>
+            <p class="eyebrow" data-i18n="result.achievements">Logros</p>
+            <h3 data-i18n="result.newBadges">Nuevos sellos</h3>
           </div>
           <span class="review-count" id="newAchievementsCount"></span>
         </div>
@@ -2442,8 +2449,8 @@
       <div class="review-section">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Para repasar</p>
-            <h3>Preguntas falladas</h3>
+            <p class="eyebrow" data-i18n="result.reviewEyebrow">Para repasar</p>
+            <h3 data-i18n="result.reviewTitle">Preguntas falladas</h3>
           </div>
           <span class="review-count" id="reviewCount"></span>
         </div>
@@ -2454,8 +2461,8 @@
 </main>
 
 <footer class="site-footer">
-  <span>CUADRA · Juego educativo de contabilidad española basado en el PGC 2007.</span>
-  <span>No sustituye el asesoramiento contable o fiscal profesional.</span>
+  <span data-i18n="footer.game">CUADRA · Juego educativo de contabilidad española basado en el PGC 2007.</span>
+  <span data-i18n="footer.legal">No sustituye el asesoramiento contable o fiscal profesional.</span>
 </footer>
 
 <div class="modal" id="progressModal" hidden>
@@ -2463,8 +2470,8 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
     <div class="modal-head">
       <div>
-        <p class="eyebrow">Tu cuadre</p>
-        <h2 id="progressTitle">Progreso y repaso</h2>
+        <p class="eyebrow" data-i18n="progress.kicker">Tu cuadre</p>
+        <h2 id="progressTitle" data-i18n="progress.title">Progreso y repaso</h2>
       </div>
       <button class="modal-close" type="button" data-close-modal="progressModal" aria-label="Cerrar progreso">×</button>
     </div>
@@ -2477,17 +2484,17 @@
   <div class="modal-card share-card-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
     <div class="modal-head">
       <div>
-        <p class="eyebrow">Comparte</p>
-        <h2 id="shareTitle">Tu tarjeta de resultado</h2>
+        <p class="eyebrow" data-i18n="share.kicker">Comparte</p>
+        <h2 id="shareTitle" data-i18n="share.title">Tu tarjeta de resultado</h2>
       </div>
       <button class="modal-close" type="button" data-close-modal="shareModal" aria-label="Cerrar tarjeta">×</button>
     </div>
     <img class="share-preview" id="shareImage" alt="Tarjeta de resultado de CUADRA">
     <div class="share-actions">
-      <a class="btn-primary" id="downloadCard" download="cuadra-resultado.png" href="#">Descargar imagen</a>
-      <button class="btn-secondary" id="copyResultBtn" type="button">Copiar texto</button>
+      <a class="btn-primary" id="downloadCard" download="cuadra-resultado.png" href="#" data-i18n="share.download">Descargar imagen</a>
+      <button class="btn-secondary" id="copyResultBtn" type="button" data-i18n="share.copyText">Copiar texto</button>
     </div>
-    <p class="share-hint">Arrastra la imagen a Slack o copia el texto con el enlace. Tu récord se guarda solo en este navegador.</p>
+    <p class="share-hint" data-i18n="share.hint">Arrastra la imagen a Slack o copia el texto con el enlace. Tu récord se guarda solo en este navegador.</p>
   </div>
 </div>
 
@@ -2503,19 +2510,19 @@
     </div>
     <div class="league-toolbar" id="leagueToolbar">
       <div class="segmented" id="leaguePeriods" role="group" aria-label="Periodo">
-        <button class="segmented-btn is-active" type="button" data-league-period="week">Semana</button>
-        <button class="segmented-btn" type="button" data-league-period="all">Histórico</button>
+        <button class="segmented-btn is-active" type="button" data-league-period="week" data-i18n="league.week">Semana</button>
+        <button class="segmented-btn" type="button" data-league-period="all" data-i18n="league.all">Histórico</button>
       </div>
       <div class="segmented" id="leagueModes" role="group" aria-label="Modo">
         <button class="segmented-btn is-active" type="button" data-league-mode="sprint">Sprint</button>
-        <button class="segmented-btn" type="button" data-league-mode="examen">Examen</button>
-        <button class="segmented-btn" type="button" data-league-mode="experto">Experto</button>
+        <button class="segmented-btn" type="button" data-league-mode="examen" data-i18n="mode.exam.name">Examen</button>
+        <button class="segmented-btn" type="button" data-league-mode="experto" data-i18n="mode.expert.name">Experto</button>
       </div>
     </div>
     <div id="leagueContent" class="league-content"></div>
     <div class="modal-actions">
-      <button class="btn-primary" id="createChallengeBtnModal" type="button">Crear reto</button>
-      <button class="btn-secondary" type="button" data-close-modal="leagueModal">Cerrar</button>
+      <button class="btn-primary" id="createChallengeBtnModal" type="button" data-i18n="result.createChallenge">Crear reto</button>
+      <button class="btn-secondary" type="button" data-close-modal="leagueModal" data-i18n="common.close">Cerrar</button>
     </div>
   </div>
 </div>
@@ -2525,17 +2532,17 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
     <div class="modal-head">
       <div>
-        <p class="eyebrow">Liga y retos</p>
-        <h2 id="playerTitle">Elige tu nombre</h2>
+        <p class="eyebrow" data-i18n="player.kicker">Liga y retos</p>
+        <h2 id="playerTitle" data-i18n="player.title">Elige tu nombre</h2>
       </div>
       <button class="modal-close" type="button" data-close-modal="playerModal" aria-label="Cerrar">×</button>
     </div>
-    <p class="modal-copy">Tu nombre aparecerá en la liga y en los retos. No necesitas contraseña: este navegador guarda tu identidad.</p>
+    <p class="modal-copy" data-i18n="player.copy">Tu nombre aparecerá en la liga y en los retos. No necesitas contraseña: este navegador guarda tu identidad.</p>
     <form id="playerForm" class="player-form">
-      <label for="nicknameInput">Nombre visible</label>
-      <input id="nicknameInput" name="nickname" type="text" minlength="2" maxlength="24" autocomplete="nickname" required placeholder="Ej. Ana Contable">
+      <label for="nicknameInput" data-i18n="player.label">Nombre visible</label>
+      <input id="nicknameInput" name="nickname" type="text" minlength="2" maxlength="24" autocomplete="nickname" required placeholder="Ej. Ana Contable" data-i18n-placeholder="player.placeholder">
       <p class="form-error" id="playerError" role="alert" hidden></p>
-      <button class="btn-primary" id="playerSubmitBtn" type="submit">Guardar nombre</button>
+      <button class="btn-primary" id="playerSubmitBtn" type="submit" data-i18n="player.save">Guardar nombre</button>
     </form>
   </div>
 </div>
@@ -2545,15 +2552,15 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="challengeTitle">
     <div class="modal-head">
       <div>
-        <p class="eyebrow">Reto entre compañeros</p>
-        <h2 id="challengeTitle">Te han retado</h2>
+        <p class="eyebrow" data-i18n="challenge.kicker">Reto entre compañeros</p>
+        <h2 id="challengeTitle" data-i18n="challenge.title">Te han retado</h2>
       </div>
       <button class="modal-close" type="button" data-close-modal="challengeModal" aria-label="Cerrar reto">×</button>
     </div>
     <div id="challengeContent"></div>
     <div class="modal-actions">
-      <button class="btn-primary" id="acceptChallengeBtn" type="button">Aceptar reto</button>
-      <button class="btn-secondary" type="button" data-close-modal="challengeModal">Ahora no</button>
+      <button class="btn-primary" id="acceptChallengeBtn" type="button" data-i18n="challenge.accept">Aceptar reto</button>
+      <button class="btn-secondary" type="button" data-close-modal="challengeModal" data-i18n="challenge.later">Ahora no</button>
     </div>
   </div>
 </div>
@@ -2563,15 +2570,15 @@
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
     <div class="modal-head">
       <div>
-        <p class="eyebrow">Nuevo reto</p>
-        <h2 id="inviteTitle">Comparte el enlace</h2>
+        <p class="eyebrow" data-i18n="invite.kicker">Nuevo reto</p>
+        <h2 id="inviteTitle" data-i18n="invite.title">Comparte el enlace</h2>
       </div>
       <button class="modal-close" type="button" data-close-modal="inviteModal" aria-label="Cerrar invitación">×</button>
     </div>
-    <p class="modal-copy">Quien abra este enlace jugará exactamente el mismo reto. Solo se puede intentar una vez por persona.</p>
+    <p class="modal-copy" data-i18n="invite.copy">Quien abra este enlace jugará exactamente el mismo reto. Solo se puede intentar una vez por persona.</p>
     <div class="invite-row">
       <input id="inviteLink" type="text" readonly aria-label="Enlace del reto">
-      <button class="btn-primary" id="copyInviteBtn" type="button">Copiar</button>
+      <button class="btn-primary" id="copyInviteBtn" type="button" data-i18n="invite.copyButton">Copiar</button>
     </div>
   </div>
 </div>
@@ -2583,20 +2590,20 @@
   "use strict";
 
   const CATEGORIES = {
-    marco: { label: "Marco PGC", short: "PGC", color: "#0d5c4a", tint: "#e4f1eb" },
-    asientos: { label: "Partida doble", short: "Asientos", color: "#9a3412", tint: "#fbe9df" },
-    iva: { label: "IVA y fiscalidad", short: "Fiscal", color: "#8a5a00", tint: "#fbf0cf" },
-    cierre: { label: "Cierre y amortización", short: "Cierre", color: "#5b3f8c", tint: "#eee8f9" },
-    analisis: { label: "Análisis financiero", short: "Análisis", color: "#1e4e79", tint: "#e6eff8" }
+    marco: { label: "Marco PGC", labelEn: "PGC framework", short: "PGC", shortEn: "PGC", color: "#0d5c4a", tint: "#e4f1eb" },
+    asientos: { label: "Partida doble", labelEn: "Double-entry", short: "Asientos", shortEn: "Entries", color: "#9a3412", tint: "#fbe9df" },
+    iva: { label: "IVA y fiscalidad", labelEn: "VAT & tax", short: "Fiscal", shortEn: "Tax", color: "#8a5a00", tint: "#fbf0cf" },
+    cierre: { label: "Cierre y amortización", labelEn: "Closing & depreciation", short: "Cierre", shortEn: "Closing", color: "#5b3f8c", tint: "#eee8f9" },
+    analisis: { label: "Análisis financiero", labelEn: "Financial analysis", short: "Análisis", shortEn: "Analysis", color: "#1e4e79", tint: "#e6eff8" }
   };
 
   const MODES = {
-    sprint: { label: "Sprint", count: 10, seconds: 25, multiplier: 1 },
-    examen: { label: "Examen", count: 15, seconds: 30, multiplier: 1.25 },
-    experto: { label: "Experto", count: 20, seconds: 15, multiplier: 1.5 },
-    repaso: { label: "Repaso", count: 10, seconds: 30, multiplier: 1 },
-    daily: { label: "Reto diario", count: 10, seconds: 30, multiplier: 1 },
-    challenge: { label: "Reto", count: 10, seconds: 30, multiplier: 1 }
+    sprint: { label: "Sprint", labelEn: "Sprint", count: 10, seconds: 25, multiplier: 1 },
+    examen: { label: "Examen", labelEn: "Exam", count: 15, seconds: 30, multiplier: 1.25 },
+    experto: { label: "Experto", labelEn: "Expert", count: 20, seconds: 15, multiplier: 1.5 },
+    repaso: { label: "Repaso", labelEn: "Review", count: 10, seconds: 30, multiplier: 1 },
+    daily: { label: "Reto diario", labelEn: "Daily challenge", count: 10, seconds: 30, multiplier: 1 },
+    challenge: { label: "Reto", labelEn: "Challenge", count: 10, seconds: 30, multiplier: 1 }
   };
   const PLAY_MODES = ["sprint", "examen", "experto"];
   const SPECIAL_MODES = ["repaso", "daily", "challenge"];
@@ -2607,6 +2614,168 @@
   const API_META = document.querySelector('meta[name="cuadra-api"]');
   const API_BASE = API_META && API_META.content ? API_META.content.trim().replace(/\/+$/, "") : "";
   const API_ENABLED = Boolean(API_BASE);
+  const LANG_KEY = "cuadra-lang";
+  let currentLang = "es";
+
+  const STATIC_EN = {
+    "brand.sub": "Spanish accounting",
+    "nav.league": "League",
+    "nav.progress": "Progress",
+    "hero.eyebrow": "PGC 2007 · Interactive review",
+    "hero.title": "Your accounting judgment, <em>put to the test.</em>",
+    "hero.copy": "Journal entries, VAT, depreciation and financial analysis. Choose your pace, build streaks and learn from every explanation. No notes: just you, debits and credits.",
+    "meta.questions": "questions",
+    "meta.areas": "areas",
+    "meta.modes": "modes",
+    "meta.games": "games",
+    "ledger.title": "Sample entry",
+    "ledger.account1": "600 Purchases of goods",
+    "ledger.account2": "472 VAT receivable",
+    "ledger.account3": "400 Suppliers",
+    "ledger.debit": "DEBIT",
+    "ledger.credit": "CREDIT",
+    "panel.kicker": "Set up your game",
+    "panel.ready": "Ready",
+    "mode.sprint.desc": "10 questions · 25 s per question",
+    "mode.exam.name": "Exam",
+    "mode.exam.desc": "15 questions · 30 s per question",
+    "mode.exam.mult": "×1.25",
+    "mode.expert.name": "Expert",
+    "mode.expert.desc": "20 questions · 15 s per question",
+    "mode.expert.mult": "×1.5",
+    "panel.note": "Each game shuffles questions, figures and options. Lifelines are used up once spent.",
+    "review.kicker": "Today's review",
+    "daily.kicker": "Daily challenge",
+    "game.home": "← Home",
+    "game.streak": "Streak",
+    "game.questionLabel": "Question",
+    "game.pointsLabel": "Points",
+    "game.lifelines": "Lifelines",
+    "game.skip": "Skip",
+    "game.why": "Why",
+    "game.next": "Next",
+    "game.shortcuts": "Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> to answer · <kbd>Enter</kbd> to continue",
+    "result.accuracy": "correct",
+    "result.finished": "Game over",
+    "result.newRecord": "★ New personal best",
+    "result.replay": "Play again",
+    "result.changeMode": "Change mode",
+    "result.share": "Share card",
+    "result.publish": "Publish to league",
+    "result.createChallenge": "Create challenge",
+    "result.viewProgress": "View progress",
+    "result.achievements": "Achievements",
+    "result.newBadges": "New badges",
+    "result.reviewEyebrow": "Review",
+    "result.reviewTitle": "Missed questions",
+    "footer.game": "CUADRA · Educational Spanish accounting game based on the 2007 PGC.",
+    "footer.legal": "Not a substitute for professional accounting or tax advice.",
+    "progress.kicker": "Your ledger",
+    "progress.title": "Progress and review",
+    "share.kicker": "Share",
+    "share.title": "Your result card",
+    "share.download": "Download image",
+    "share.copyText": "Copy text",
+    "share.hint": "Drag the image into Slack or copy the text with the link. Your best score stays in this browser.",
+    "league.week": "Week",
+    "league.all": "All time",
+    "common.close": "Close",
+    "player.kicker": "League and challenges",
+    "player.title": "Choose your name",
+    "player.copy": "Your name will appear in the league and challenges. No password needed: this browser stores your identity.",
+    "player.label": "Display name",
+    "player.placeholder": "e.g. Ana Accountant",
+    "player.save": "Save name",
+    "challenge.kicker": "Challenge a colleague",
+    "challenge.title": "You've been challenged",
+    "challenge.accept": "Accept challenge",
+    "challenge.later": "Not now",
+    "invite.kicker": "New challenge",
+    "invite.title": "Share the link",
+    "invite.copy": "Anyone opening this link will play the exact same challenge. One attempt per person.",
+    "invite.copyButton": "Copy"
+  };
+
+  const DIFF_EN = { "Fácil": "Easy", "Media": "Medium", "Alta": "High" };
+  const STATIC_ORIGINALS = new WeakMap();
+
+  function isEnglish() {
+    return currentLang === "en";
+  }
+
+  function t(es, en) {
+    return isEnglish() ? en : es;
+  }
+
+  function modeLabel(mode) {
+    const config = MODES[mode];
+    if (!config) return mode;
+    return isEnglish() ? config.labelEn : config.label;
+  }
+
+  function categoryLabel(categoryKey, short) {
+    const category = CATEGORIES[categoryKey];
+    if (!category) return categoryKey;
+    if (short) return isEnglish() ? category.shortEn : category.short;
+    return isEnglish() ? category.labelEn : category.label;
+  }
+
+  function diffLabel(diff) {
+    return isEnglish() ? (DIFF_EN[diff] || diff) : diff;
+  }
+
+  function applyStaticLanguage() {
+    document.documentElement.lang = currentLang;
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      let original = STATIC_ORIGINALS.get(element);
+      if (!original) {
+        original = { text: element.textContent };
+        STATIC_ORIGINALS.set(element, original);
+      }
+      const translation = STATIC_EN[element.dataset.i18n];
+      element.textContent = isEnglish() && translation ? translation : original.text;
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((element) => {
+      let original = STATIC_ORIGINALS.get(element);
+      if (!original) {
+        original = { html: element.innerHTML };
+        STATIC_ORIGINALS.set(element, original);
+      }
+      const translation = STATIC_EN[element.dataset.i18nHtml];
+      element.innerHTML = isEnglish() && translation ? translation : original.html;
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+      let original = STATIC_ORIGINALS.get(element);
+      if (!original) {
+        original = { placeholder: element.getAttribute("placeholder") || "" };
+        STATIC_ORIGINALS.set(element, original);
+      }
+      const translation = STATIC_EN[element.dataset.i18nPlaceholder];
+      element.setAttribute("placeholder", isEnglish() && translation ? translation : original.placeholder);
+    });
+
+    if (typeof el !== "undefined" && el.langBtn) {
+      el.langBtn.textContent = isEnglish() ? "ES" : "EN";
+      el.langBtn.setAttribute("aria-label", isEnglish() ? "Cambiar a español" : "Switch to English");
+      el.leagueBtn.setAttribute("aria-label", t("Liga", "League"));
+    }
+  }
+
+  function setLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "es";
+    storageSet(LANG_KEY, currentLang);
+    applyStaticLanguage();
+    renderSound();
+    updateProgressUI();
+    if (!el.startView.hidden) {
+      selectMode(state.mode);
+    }
+    renderDailyCard();
+    if (!el.progressModal.hidden) renderProgressModal();
+  }
 
   const QUESTIONS = [
     {
@@ -3041,6 +3210,209 @@
     }
   ];
 
+  const EN_QUESTIONS = {
+    1: {
+      q: "Which royal decree approves the Spanish General Accounting Plan currently in force?",
+      options: ["Royal Decree 1514/2007", "Royal Decree 1643/1990", "Law 43/1995 on Corporate Income Tax", "Royal Decree 1515/2007"],
+      explain: "The current PGC was approved by Royal Decree 1514/2007. Royal Decree 1515/2007 approves the PGC for SMEs."
+    },
+    2: {
+      q: "What is the fundamental equation of the balance sheet?",
+      options: ["Assets = Equity + Liabilities", "Assets = Income − Expenses", "Equity = Assets + Liabilities", "Current assets = Current liabilities"],
+      explain: "The balance sheet always balances: everything the company owns (assets) is financed by equity or liabilities."
+    },
+    3: {
+      q: "Which of the following is NOT an accounting principle in the PGC?",
+      options: ["Accrual (devengo)", "Prudence (prudencia)", "Going concern (empresa en funcionamiento)", "Stock market capitalisation"],
+      explain: "The PGC includes going concern, accrual, consistency, prudence, non-offsetting and materiality. Stock market capitalisation is not an accounting principle."
+    },
+    4: {
+      q: "Under the accrual principle, when should revenue be recognised?",
+      options: ["When cash is received", "When the economic event generating it occurs, even if cash has not been received", "Only at year-end", "When Form 303 is filed"],
+      explain: "Accrual focuses on when the right or obligation arises, not on when cash is collected or paid."
+    },
+    5: {
+      q: "In which PGC group are inventories classified?",
+      options: ["Group 2", "Group 3", "Group 4", "Group 5"],
+      explain: "Inventories are in Group 3: goods for resale, raw materials, finished products and other supplies."
+    },
+    6: {
+      q: "How long do directors have to prepare the annual accounts after the year-end?",
+      options: ["One month", "Two months", "Three months", "Six months"],
+      explain: "Directors must prepare the annual accounts within three months of the year-end. The general meeting approves them within six months."
+    },
+    7: {
+      q: "Which of these documents is NOT part of the annual accounts?",
+      options: ["Balance sheet", "Profit and loss account", "Notes to the accounts", "Journal book"],
+      explain: "The annual accounts generally include the balance sheet, profit and loss account, statement of changes in equity, cash flow statement and notes. The journal is an accounting book, not an annual account."
+    },
+    8: {
+      q: "The prudence principle requires, among other things...",
+      options: ["Recognising potential profits before they are realised", "Always choosing the option that overstates assets", "Being cautious in estimates, without overstating assets or income or understating expenses or liabilities", "Ignoring risks that are not documented"],
+      explain: "Prudence introduces caution under uncertainty, but it does not allow hidden reserves or systematic understatement of equity."
+    },
+    9: {
+      q: "Goods are purchased on credit for €1,000 plus 21% VAT. What is the correct entry?",
+      options: ["Debit 600 for €1,210 / Credit 400 for €1,210", "Debit 600 for €1,000 and 472 for €210 / Credit 400 for €1,210", "Debit 400 for €1,210 / Credit 700 for €1,000 and 477 for €210", "Debit 600 for €1,000 / Credit 400 for €1,000"],
+      explain: "The purchase is recorded at its net amount in account 600 and input VAT in 472. The total payable, €1,210, is credited to 400."
+    },
+    10: {
+      q: "Goods are sold on credit for €2,000 plus 21% VAT. What is the correct entry?",
+      options: ["Debit 430 Trade receivables €2,420 / Credit 700 Sales €2,000 and 477 Output VAT €420", "Debit 430 Trade receivables €2,000 / Credit 700 Sales €2,000", "Debit 700 Sales €2,420 / Credit 430 Trade receivables €2,420", "Debit 430 Trade receivables €2,420 / Credit 700 Sales €2,420"],
+      explain: "The customer owes €2,420; the company recognises €2,000 of sales and €420 of output VAT, a liability to the tax authority."
+    },
+    11: {
+      q: "€1,210 is collected from a customer by bank transfer. What is the entry?",
+      options: ["Debit 430 Trade receivables / Credit 572 Bank", "Debit 572 Bank / Credit 430 Trade receivables", "Debit 570 Cash / Credit 700 Sales", "Debit 572 Bank / Credit 400 Suppliers"],
+      explain: "Cash enters the bank (debit 572) and the receivable from the customer is cancelled (credit 430)."
+    },
+    12: {
+      q: "A computer is purchased for €1,500 plus €315 VAT, paid by bank. Where is the equipment recorded?",
+      options: ["Debit 600 Purchases €1,815 / Credit 572 Bank €1,815", "Debit 217 Computer equipment €1,500 and 472 Input VAT €315 / Credit 572 Bank €1,815", "Debit 572 Bank €1,815 / Credit 217 Equipment €1,500 and 477 Output VAT €315", "Debit 217 Equipment €1,815 / Credit 572 Bank €1,815"],
+      explain: "The computer is property, plant and equipment recorded in account 217. Input VAT is separated into 472 and the payment leaves the bank."
+    },
+    13: {
+      q: "Which account records input VAT on purchases?",
+      options: ["477 Output VAT", "472 Input VAT", "400 Suppliers", "430 Trade receivables"],
+      explain: "Account 472 records deductible input VAT. Account 477 records output VAT on sales."
+    },
+    14: {
+      q: "What is the normal balance of account 400 Suppliers?",
+      options: ["Debit", "Credit", "Zero", "Either"],
+      explain: "Suppliers is a liability account, so it normally has a credit balance."
+    },
+    15: {
+      q: "A €300 utilities invoice is paid by bank transfer. What is the entry?",
+      options: ["Debit 628 Utilities €300 / Credit 572 Bank €300", "Debit 572 Bank €300 / Credit 628 Utilities €300", "Debit 628 Utilities €300 / Credit 430 Trade receivables €300", "Debit 400 Suppliers €300 / Credit 628 Utilities €300"],
+      explain: "Utilities consumed are an expense (debit 628) and cash leaving the bank reduces an asset (credit 572)."
+    },
+    16: {
+      q: "A gross payroll of €2,000 is recorded as unpaid. What is the entry?",
+      options: ["Debit 640 Wages and salaries €2,000 / Credit 465 Accrued payroll €2,000", "Debit 465 Accrued payroll €2,000 / Credit 640 Wages and salaries €2,000", "Debit 572 Bank €2,000 / Credit 640 Wages and salaries €2,000", "Debit 640 Wages and salaries €2,000 / Credit 570 Cash €2,000"],
+      explain: "The staff cost is recognised in 640 and the amount owed to employees in 465. A complete entry would also separate withholdings and Social Security."
+    },
+    17: {
+      q: "What is the standard VAT rate in Spain?",
+      options: ["4%", "10%", "21%", "25%"],
+      explain: "The standard rate is 21%. There are reduced rates of 10% and 4%, and some operations are exempt."
+    },
+    18: {
+      q: "For the company, input VAT on a purchase is...",
+      options: ["An expense", "Income", "An asset (tax credit)", "A liability"],
+      explain: "If deductible, input VAT is recorded as a right against the tax authority (472), not as an expense. If not deductible, it is added to cost or expense."
+    },
+    19: {
+      q: "Output VAT on sales represents, for the company...",
+      options: ["An asset", "A liability", "An expense", "Equity"],
+      explain: "The company collects VAT on behalf of the tax authority: it is a liability (477) until the VAT return is settled."
+    },
+    20: {
+      q: "In the quarter, output VAT is €5,000 and input VAT is €3,500. What is the VAT settlement result?",
+      options: ["€1,500 payable", "€1,500 refundable", "€8,500 payable", "€0"],
+      explain: "Deductible input VAT is subtracted from output VAT: 5,000 − 3,500 = €1,500. A negative result may be carried forward or refunded depending on the case."
+    },
+    21: {
+      q: "Which form is used for the quarterly VAT return?",
+      options: ["Form 111", "Form 130", "Form 303", "Form 200"],
+      explain: "Form 303 is the periodic VAT return. Form 111 covers payroll withholdings, 130 is the corporate income tax instalment and 200 is Corporate Income Tax."
+    },
+    22: {
+      q: "Which of these operations is usually VAT-exempt?",
+      options: ["Sale of computers", "Medical services", "Tax advisory services", "Restaurant service"],
+      explain: "Medical, healthcare, educational, financial and insurance services are generally VAT-exempt under Spanish VAT law. Advisory and hospitality services are taxable."
+    },
+    23: {
+      q: "A professional issues an invoice with withholding of personal income tax (IRPF). What is the effect?",
+      options: ["It increases output VAT", "It reduces the amount the professional receives and is paid to the tax authority", "It is a deductible expense for the client", "It is added to the invoice price"],
+      explain: "The client withholds part of the fee and pays it to the tax authority using Form 111. The professional receives less but gets credit against their personal income tax."
+    },
+    24: {
+      q: "When is the VAT pro-rata rule applied?",
+      options: ["Whenever the company sells on credit", "When it carries out both taxable operations with a right to deduct and exempt operations", "Only if the company is a public limited company", "When input VAT exceeds output VAT"],
+      explain: "Pro-rata limits input VAT deduction when a business simultaneously carries out activities that give a right to deduct and exempt activities that do not."
+    },
+    25: {
+      q: "What is the straight-line depreciation formula?",
+      options: ["Acquisition cost / useful life", "(Acquisition cost − residual value) / useful life", "(Acquisition cost + residual value) × useful life", "Acquisition cost × VAT rate"],
+      explain: "The straight-line method spreads the depreciable amount — cost less residual value — evenly over the useful life."
+    },
+    26: {
+      q: "What is the entry for annual depreciation of property, plant and equipment?",
+      options: ["Debit 281 Accumulated depreciation / Credit 681 Depreciation", "Debit 681 Depreciation / Credit 281 Accumulated depreciation", "Debit 217 Equipment / Credit 572 Bank", "Debit 681 Depreciation / Credit 572 Bank"],
+      explain: "Depreciation is an expense (debit 681) and is accumulated as a reduction of the asset (credit 281). It does not involve cash."
+    },
+    27: {
+      q: "Which item of property, plant and equipment is generally not depreciated?",
+      options: ["Machinery", "Land", "Buildings", "Vehicles"],
+      explain: "Land generally has an indefinite useful life and is not depreciated. Buildings are depreciated unless they are investment property measured at fair value."
+    },
+    28: {
+      q: "A company has income of €100,000 and expenses of €80,000. What is profit before tax?",
+      options: ["€20,000 profit", "€20,000 loss", "€180,000 profit", "€80,000 profit"],
+      explain: "Profit = income − expenses = 100,000 − 80,000 = €20,000 profit before tax."
+    },
+    29: {
+      q: "To which account are income and expenses transferred at the end of the year?",
+      options: ["100 Share capital", "129 Profit or loss for the year", "113 Voluntary reserves", "570 Cash"],
+      explain: "Account 129 holds the result for the year. Groups 6 and 7 are closed against it in the closing entries."
+    },
+    30: {
+      q: "Accumulated depreciation of property, plant and equipment (account 281) is...",
+      options: ["An expense account", "A contra-asset account with a credit balance", "A current liability account", "An equity account"],
+      explain: "Account 281 appears in assets with a negative sign, reducing the carrying amount of the asset. Its normal balance is credit."
+    },
+    31: {
+      q: "Which account is used to adjust inventories at year-end?",
+      options: ["610 Change in inventories", "700 Sales", "400 Suppliers", "129 Profit or loss for the year"],
+      explain: "At year-end, inventories are adjusted through account 610: opening inventories are removed and closing inventories are recognised, moving the change to profit or loss."
+    },
+    32: {
+      q: "What does the closing entry do?",
+      options: ["Closes income and expense accounts", "Balances the balance sheet accounts ready for the next year", "Calculates depreciation for the year", "Records payment of Corporate Income Tax"],
+      explain: "The closing entry clears the balance sheet accounts. Income and expenses are closed earlier in the regularisation entry against account 129."
+    },
+    33: {
+      q: "How is working capital calculated?",
+      options: ["Current assets − Current liabilities", "Total assets − Total liabilities", "Equity − Current liabilities", "Income − Expenses"],
+      explain: "Working capital is the part of current assets financed with long-term funds. It also equals Equity + Non-current liabilities − Non-current assets."
+    },
+    34: {
+      q: "What does the current ratio measure?",
+      options: ["Current assets / Current liabilities", "Liabilities / Equity", "Profit / Sales", "Non-current assets / Total assets"],
+      explain: "The current ratio compares short-term assets with short-term liabilities. A value below 1 may indicate liquidity pressure."
+    },
+    35: {
+      q: "Negative working capital usually indicates...",
+      options: ["Greater ability to pay short-term debts", "Possible short-term liquidity pressure", "That the company has no debt", "That profit is definitely negative"],
+      explain: "Negative working capital means current liabilities exceed current assets. It can be normal in some businesses but often signals liquidity pressure."
+    },
+    36: {
+      q: "Which of these is a non-current asset?",
+      options: ["Trade receivables", "Inventories", "Machinery", "Cash"],
+      explain: "Machinery is property, plant and equipment and belongs to non-current assets. Receivables, inventories and cash are current assets."
+    },
+    37: {
+      q: "Which of these is part of equity?",
+      options: ["Suppliers", "Reserves", "Trade receivables", "Short-term debt"],
+      explain: "Equity includes share capital, reserves, accumulated results and valuation adjustments. Suppliers and debt are liabilities; receivables are assets."
+    },
+    38: {
+      q: "What does the profit and loss account show?",
+      options: ["The financial position at a specific date", "Income and expenses for the period and the result", "Cash receipts and payments for the period", "Changes in equity"],
+      explain: "The profit and loss account is dynamic: it records income and expenses for the year and determines the result. The balance sheet shows financial position at a date."
+    },
+    39: {
+      q: "The debt ratio is Liabilities / Total assets. If it is 0.60, it means...",
+      options: ["60% of assets are financed with debt", "60% of profits are paid as dividends", "The company has 60% liquidity", "Equity is 60% of assets"],
+      explain: "The ratio measures the weight of debt financing over total assets. At 0.60, 60% of assets are financed by liabilities and 40% by equity."
+    },
+    40: {
+      q: "An asset is classified as current when...",
+      options: ["It is expected to be realised, sold or consumed in the normal operating cycle", "It always remains in the company for more than 12 months", "It is land or a building", "It cannot be converted into cash"],
+      explain: "An asset is current if it is expected to be realised in the normal operating cycle, held for trading, expected to be realised within 12 months, or is cash or a cash equivalent."
+    }
+  };
+
   QUESTIONS.forEach((question) => {
     question.key = "q" + question.id;
   });
@@ -3305,6 +3677,7 @@
     startBtnLabel: document.getElementById("startBtnLabel"),
     bestModeLabel: document.getElementById("bestModeLabel"),
     bestValue: document.getElementById("bestValue"),
+    langBtn: document.getElementById("langBtn"),
     leagueBtn: document.getElementById("leagueBtn"),
     dailyCard: document.getElementById("dailyCard"),
     dailyTitle: document.getElementById("dailyTitle"),
@@ -3479,7 +3852,7 @@
 
   async function apiFetch(path, options, auth) {
     if (!API_ENABLED) {
-      throw new ApiError(0, "La liga no está configurada.");
+      throw new ApiError(0, t("La liga no está configurada.", "The league is not configured."));
     }
 
     const requestOptions = options || {};
@@ -3506,16 +3879,16 @@
         const detail = data && data.detail;
         const message = typeof detail === "string"
           ? detail
-          : (detail && detail.message) || "No se pudo completar la operación.";
+          : (detail && detail.message) || t("No se pudo completar la operación.", "The operation could not be completed.");
         throw new ApiError(response.status, message, data);
       }
       return data;
     } catch (error) {
       if (error instanceof ApiError) throw error;
       if (error && error.name === "AbortError") {
-        throw new ApiError(0, "La liga tardó demasiado en responder.");
+        throw new ApiError(0, t("La liga tardó demasiado en responder.", "The league took too long to respond."));
       }
-      throw new ApiError(0, "No se pudo conectar con la liga.");
+      throw new ApiError(0, t("No se pudo conectar con la liga.", "Could not connect to the league."));
     } finally {
       window.clearTimeout(timeout);
     }
@@ -3538,7 +3911,7 @@
 
   async function ensurePlayer() {
     if (!API_ENABLED) {
-      showToast("La liga no está configurada");
+      showToast(t("La liga no está configurada", "The league is not configured"));
       return null;
     }
     if (state.player && state.player.token) return state.player;
@@ -3549,7 +3922,7 @@
     event.preventDefault();
     const nickname = el.nicknameInput.value.trim();
     if (nickname.length < 2) {
-      el.playerError.textContent = "Escribe un nombre de al menos 2 caracteres.";
+      el.playerError.textContent = t("Escribe un nombre de al menos 2 caracteres.", "Enter a name with at least 2 characters.");
       el.playerError.hidden = false;
       return;
     }
@@ -3571,10 +3944,12 @@
       playerResolver = null;
       closeModal("playerModal");
       if (resolve) resolve(player);
-      showToast("Hola, " + player.nickname);
+      showToast(t("Hola, " + player.nickname, "Hi, " + player.nickname));
       refreshDailyStatus();
     } catch (error) {
-      el.playerError.textContent = error.message;
+      el.playerError.textContent = error.status === 409
+        ? t("Ese nombre ya está en uso. Elige otro.", "That name is already taken. Choose another.")
+        : error.message;
       el.playerError.hidden = false;
     } finally {
       el.playerSubmitBtn.disabled = false;
@@ -3595,17 +3970,23 @@
   function renderDailyCard() {
     if (!API_ENABLED) return;
     if (!state.player) {
-      el.dailyTitle.textContent = "Elige tu nombre para jugar";
-      el.dailyCta.textContent = "Entrar →";
+      el.dailyTitle.textContent = t("Elige tu nombre para jugar", "Choose your name to play");
+      el.dailyCta.textContent = t("Entrar →", "Join →");
       return;
     }
     const status = state.dailyStatus;
     if (status && status.completed) {
-      el.dailyTitle.textContent = "Hoy: " + status.score + " pts · " + status.correct + "/" + status.total;
-      el.dailyCta.textContent = "Ver ranking →";
+      el.dailyTitle.textContent = t(
+        "Hoy: " + status.score + " pts · " + status.correct + "/" + status.total,
+        "Today: " + status.score + " pts · " + status.correct + "/" + status.total
+      );
+      el.dailyCta.textContent = t("Ver ranking →", "View ranking →");
     } else {
-      el.dailyTitle.textContent = "10 preguntas · mismo reto para todos";
-      el.dailyCta.textContent = "Jugar →";
+      el.dailyTitle.textContent = t(
+        "10 preguntas · mismo reto para todos",
+        "10 questions · same challenge for everyone"
+      );
+      el.dailyCta.textContent = t("Jugar →", "Play →");
     }
   }
 
@@ -3636,14 +4017,17 @@
       return;
     }
     try {
-      const data = await apiFetch("/api/daily/start", { method: "POST", body: "{}" });
+      const data = await apiFetch("/api/daily/start", {
+        method: "POST",
+        body: JSON.stringify({ lang: currentLang })
+      });
       closeModal("playerModal");
       startRemoteSession("daily", data);
     } catch (error) {
       if (error.status === 409) {
         await refreshDailyStatus();
         openLeagueModal("daily");
-        showToast("Ya has completado el reto de hoy");
+        showToast(t("Ya has completado el reto de hoy", "You have already completed today's challenge"));
       } else {
         showToast(error.message);
       }
@@ -3655,7 +4039,9 @@
     el.submitScoreBtn.hidden = !API_ENABLED || isSpecial || state.scoreSubmitted;
     el.createChallengeBtn.hidden = !API_ENABLED;
     el.submitScoreBtn.disabled = state.scoreSubmitted;
-    el.submitScoreBtn.textContent = state.scoreSubmitted ? "Publicado en la liga" : "Publicar en la liga";
+    el.submitScoreBtn.textContent = state.scoreSubmitted
+      ? t("Publicado en la liga", "Published to league")
+      : t("Publicar en la liga", "Publish to league");
   }
 
   function defaultProgress() {
@@ -3768,6 +4154,24 @@
     }
   ];
 
+  const ACHIEVEMENT_EN = {
+    "first-game": ["First entry", "Complete your first game."],
+    "perfect": ["Perfect balance", "Answer every question correctly in a game."],
+    "streak-5": ["Five in a row", "Build a five-answer streak."],
+    "streak-10": ["Ten in a row", "Build a ten-answer streak."],
+    "no-lifelines": ["No safety net", "Finish with 80%+ without using lifelines."],
+    "reviewer": ["Review done", "Complete a review session."],
+    "iva-master": ["VAT master", "Reach 80% in VAT with five or more answers."],
+    "asientos-master": ["Double-entry", "Reach 80% in journal entries with five or more answers."],
+    "century": ["Century", "Reach 100 correct answers."],
+    "explorer": ["Three paces", "Play Sprint, Exam and Expert modes."]
+  };
+
+  function achievementText(achievement, english) {
+    const translated = ACHIEVEMENT_EN[achievement.id];
+    return english && translated ? translated : [achievement.name, achievement.desc];
+  }
+
   function formatScore(value) {
     return new Intl.NumberFormat("es-ES").format(value);
   }
@@ -3801,6 +4205,7 @@
   }
 
   function buildQuestionPool() {
+    if (isEnglish()) return QUESTIONS.slice();
     return QUESTIONS.concat(GENERATORS.map((generator) => generator.build()));
   }
 
@@ -3827,11 +4232,14 @@
   }
 
   function prepareQuestion(question) {
-    const choices = shuffle(question.options.map((text, index) => ({
+    const translated = isEnglish() && question.id && EN_QUESTIONS[question.id]
+      ? Object.assign({}, question, EN_QUESTIONS[question.id])
+      : question;
+    const choices = shuffle(translated.options.map((text, index) => ({
       text: text,
-      correct: index === question.answer
+      correct: index === translated.answer
     })));
-    return Object.assign({}, question, {
+    return Object.assign({}, translated, {
       options: choices.map((choice) => choice.text),
       answer: choices.findIndex((choice) => choice.correct)
     });
@@ -3858,7 +4266,7 @@
   function getDueQuestions(limit) {
     return getDueQuestionKeys(limit)
       .map((key) => buildQuestionFromKey(key))
-      .filter(Boolean);
+      .filter((question) => question && (!isEnglish() || question.id));
   }
 
   function dueCount() {
@@ -3935,20 +4343,25 @@
 
     el.reviewCallout.classList.toggle("is-empty", due === 0);
     el.reviewCalloutTitle.textContent = due === 0
-      ? "Todo al día"
-      : due + (due === 1 ? " concepto pendiente" : " conceptos pendientes");
+      ? t("Todo al día", "All caught up")
+      : isEnglish()
+        ? due + (due === 1 ? " concept due" : " concepts due")
+        : due + (due === 1 ? " concepto pendiente" : " conceptos pendientes");
     el.reviewBtn.disabled = due === 0;
-    el.reviewBtn.textContent = due === 0 ? "Repasar" : "Repasar (" + due + ")";
+    el.reviewBtn.textContent = due === 0
+      ? t("Repasar", "Review")
+      : t("Repasar (" + due + ")", "Review (" + due + ")");
     el.progressBtn.setAttribute("aria-label", due > 0
-      ? "Progreso. " + due + " conceptos pendientes de repaso."
-      : "Progreso");
+      ? t("Progreso. " + due + " conceptos pendientes de repaso.", "Progress. " + due + " concepts due for review.")
+      : t("Progreso", "Progress"));
   }
 
   function achievementCardHTML(achievement, earned) {
+    const text = achievementText(achievement, isEnglish());
     return (
       '<div class="achievement' + (earned ? ' is-earned' : '') + '">' +
         '<div class="achievement-icon" aria-hidden="true">' + escapeHTML(achievement.icon) + '</div>' +
-        '<div><strong>' + escapeHTML(achievement.name) + '</strong><span>' + escapeHTML(achievement.desc) + '</span></div>' +
+        '<div><strong>' + escapeHTML(text[0]) + '</strong><span>' + escapeHTML(text[1]) + '</span></div>' +
       '</div>'
     );
   }
@@ -3961,9 +4374,9 @@
     }
 
     el.newAchievements.hidden = false;
-    el.newAchievementsCount.textContent = unlocked.length === 1
-      ? "1 nuevo"
-      : unlocked.length + " nuevos";
+    el.newAchievementsCount.textContent = isEnglish()
+      ? (unlocked.length === 1 ? "1 new" : unlocked.length + " new")
+      : (unlocked.length === 1 ? "1 nuevo" : unlocked.length + " nuevos");
     el.newAchievementsGrid.innerHTML = unlocked
       .map((achievement) => achievementCardHTML(achievement, true))
       .join("");
@@ -3998,8 +4411,10 @@
       const mastery = masteryFor(key);
       return (
         '<div class="mastery-row">' +
-          '<div class="mastery-label"><span>' + escapeHTML(category.label) + '</span><span>' +
-            (mastery.attempts > 0 ? mastery.percentage + "% · " + mastery.attempts + " resp." : "Sin datos") +
+          '<div class="mastery-label"><span>' + escapeHTML(categoryLabel(key)) + '</span><span>' +
+            (mastery.attempts > 0
+              ? mastery.percentage + "% · " + mastery.attempts + t(" resp.", " answers")
+              : t("Sin datos", "No data")) +
           '</span></div>' +
           '<div class="mastery-track"><div class="mastery-fill" style="width:' + mastery.percentage + '%; background:' + category.color + '"></div></div>' +
         '</div>'
@@ -4012,18 +4427,21 @@
 
     el.progressContent.innerHTML = (
       '<div class="progress-stats">' +
-        '<div class="progress-stat"><strong>' + formatScore(progress.totalAnswered) + '</strong><span>Respuestas</span></div>' +
-        '<div class="progress-stat"><strong>' + accuracy + '%</strong><span>Acierto global</span></div>' +
-        '<div class="progress-stat"><strong>' + progress.maxStreak + '</strong><span>Mejor racha</span></div>' +
-        '<div class="progress-stat"><strong>' + due + '</strong><span>Repaso pendiente</span></div>' +
+        '<div class="progress-stat"><strong>' + formatScore(progress.totalAnswered) + '</strong><span>' + t("Respuestas", "Answers") + '</span></div>' +
+        '<div class="progress-stat"><strong>' + accuracy + '%</strong><span>' + t("Acierto global", "Overall accuracy") + '</span></div>' +
+        '<div class="progress-stat"><strong>' + progress.maxStreak + '</strong><span>' + t("Mejor racha", "Best streak") + '</span></div>' +
+        '<div class="progress-stat"><strong>' + due + '</strong><span>' + t("Repaso pendiente", "Due for review") + '</span></div>' +
       '</div>' +
-      '<div class="mastery-heading"><strong>Cuadre por área</strong><span>' + earnedAchievements.length + ' de ' + ACHIEVEMENTS.length + ' logros</span></div>' +
+      '<div class="mastery-heading"><strong>' + t("Cuadre por área", "Accuracy by area") + '</strong><span>' +
+        earnedAchievements.length + t(" de ", " of ") + ACHIEVEMENTS.length + t(" logros", " achievements") + '</span></div>' +
       '<div class="mastery-list">' + masteryRows + '</div>' +
       '<div class="progress-actions">' +
-        '<button class="btn-primary" id="modalReviewBtn" type="button"' + (due === 0 ? " disabled" : "") + '>Repasar hoy' + (due > 0 ? " (" + due + ")" : "") + '</button>' +
-        '<button class="btn-secondary" type="button" data-close-modal="progressModal">Cerrar</button>' +
+        '<button class="btn-primary" id="modalReviewBtn" type="button"' + (due === 0 ? " disabled" : "") + '>' +
+          t("Repasar hoy", "Review today") + (due > 0 ? " (" + due + ")" : "") + '</button>' +
+        '<button class="btn-secondary" type="button" data-close-modal="progressModal">' + t("Cerrar", "Close") + '</button>' +
       '</div>' +
-      '<div class="mastery-heading"><strong>Logros</strong><span>' + earnedAchievements.length + ' / ' + ACHIEVEMENTS.length + '</span></div>' +
+      '<div class="mastery-heading"><strong>' + t("Logros", "Achievements") + '</strong><span>' +
+        earnedAchievements.length + ' / ' + ACHIEVEMENTS.length + '</span></div>' +
       '<div class="achievement-grid">' + achievementCards + '</div>'
     );
 
@@ -4072,8 +4490,10 @@
     const entries = (data && data.entries) || [];
     if (entries.length === 0) {
       el.leagueContent.innerHTML = (
-        '<div class="league-empty">Todavía no hay partidas en esta liga.<br>' +
-        "Juega una partida y publícala para estrenar el ranking.</div>"
+        '<div class="league-empty">' +
+        t("Todavía no hay partidas en esta liga.<br>Juega una partida y publícala para estrenar el ranking.",
+          "No games in this league yet.<br>Play a game and publish it to start the ranking.") +
+        '</div>'
       );
       return;
     }
@@ -4081,7 +4501,7 @@
     const rows = entries.map((entry) => (
       '<div class="league-row' + (entry.is_me ? " is-me" : "") + '">' +
         '<span class="league-rank">#' + entry.rank + '</span>' +
-        '<span class="league-name">' + escapeHTML(entry.nickname) + (entry.is_me ? " · tú" : "") + '</span>' +
+        '<span class="league-name">' + escapeHTML(entry.nickname) + (entry.is_me ? t(" · tú", " · you") : "") + '</span>' +
         '<span class="league-score">' + formatScore(entry.score) + ' pts</span>' +
         '<span class="league-correct">' + entry.correct + "/" + entry.total + '</span>' +
       '</div>'
@@ -4089,7 +4509,8 @@
 
     let meNote = "";
     if (data.me && data.me.rank > entries.length) {
-      meNote = '<p class="modal-copy">Tu puesto actual: <strong>#' + data.me.rank + '</strong> con ' +
+      meNote = '<p class="modal-copy">' + t("Tu puesto actual: ", "Your current rank: ") +
+        '<strong>#' + data.me.rank + '</strong> ' + t("con ", "with ") +
         formatScore(data.me.score) + ' pts.</p>';
     }
 
@@ -4097,7 +4518,7 @@
   }
 
   async function loadLeague() {
-    el.leagueContent.innerHTML = '<div class="league-loading">Cargando ranking…</div>';
+    el.leagueContent.innerHTML = '<div class="league-loading">' + t("Cargando ranking…", "Loading ranking…") + '</div>';
     try {
       const data = state.league.kind === "daily"
         ? await apiFetch("/api/leaderboard/daily")
@@ -4117,8 +4538,12 @@
     state.league.period = "week";
     state.league.mode = PLAY_MODES.indexOf(state.mode) !== -1 ? state.mode : "sprint";
 
-    el.leagueKicker.textContent = state.league.kind === "daily" ? "Reto diario" : "Liga CUADRA";
-    el.leagueTitle.textContent = state.league.kind === "daily" ? "Ranking de hoy" : "Liga semanal";
+    el.leagueKicker.textContent = state.league.kind === "daily"
+      ? t("Reto diario", "Daily challenge")
+      : t("Liga CUADRA", "CUADRA League");
+    el.leagueTitle.textContent = state.league.kind === "daily"
+      ? t("Ranking de hoy", "Today's ranking")
+      : t("Liga semanal", "Weekly league");
     setLeagueControls();
     openModal("leagueModal");
     loadLeague();
@@ -4126,19 +4551,22 @@
 
   function renderChallengeInfo(info) {
     currentChallenge = info;
+    const challengeMode = MODES[info.mode] ? (isEnglish() ? MODES[info.mode].labelEn : MODES[info.mode].label).toLowerCase() : "challenge";
     el.challengeContent.innerHTML = (
-      '<p class="modal-copy"><strong>' + escapeHTML(info.creator) + '</strong> te ha retado a un ' +
-      escapeHTML(MODES[info.mode] ? MODES[info.mode].label.toLowerCase() : "reto") +
-      " de " + info.total + " preguntas.</p>" +
+      '<p class="modal-copy"><strong>' + escapeHTML(info.creator) + '</strong> ' +
+      (isEnglish()
+        ? "challenged you to a " + escapeHTML(challengeMode) + " of " + info.total + " questions."
+        : "te ha retado a un " + escapeHTML(challengeMode) + " de " + info.total + " preguntas.") +
+      '</p>' +
       '<div class="remote-summary">' +
-        '<div class="remote-summary-head"><strong>Reto ' + escapeHTML(info.code) + '</strong>' +
-        '<span>' + info.attempts + (info.attempts === 1 ? " intento" : " intentos") + '</span></div>' +
+        '<div class="remote-summary-head"><strong>' + t("Reto ", "Challenge ") + escapeHTML(info.code) + '</strong>' +
+        '<span>' + info.attempts + t(info.attempts === 1 ? " intento" : " intentos", info.attempts === 1 ? " attempt" : " attempts") + '</span></div>' +
         (info.leaderboard && info.leaderboard.length
           ? '<div class="remote-summary-list">' + info.leaderboard.map((entry) => (
             '<div class="remote-summary-row"><span>#' + entry.rank + '</span><span>' +
             escapeHTML(entry.nickname) + '</span><span>' + formatScore(entry.score) + ' pts</span></div>'
           )).join("") + '</div>'
-          : '<p class="share-hint">Todavía no hay resultados. Puedes ser el primero.</p>') +
+          : '<p class="share-hint">' + t("Todavía no hay resultados. Puedes ser el primero.", "No results yet. You can be the first.") + '</p>') +
       '</div>'
     );
   }
@@ -4170,7 +4598,7 @@
       startRemoteSession("challenge", data, currentChallenge);
     } catch (error) {
       if (error.status === 409) {
-        showToast("Ya has completado este reto");
+        showToast(t("Ya has completado este reto", "You have already completed this challenge"));
         closeModal("challengeModal");
         openLeagueModal("normal");
       } else {
@@ -4189,7 +4617,7 @@
     try {
       const data = await apiFetch("/api/challenges", {
         method: "POST",
-        body: JSON.stringify({ mode: mode })
+        body: JSON.stringify({ mode: mode, lang: currentLang })
       });
       el.inviteLink.value = data.url;
       openModal("inviteModal");
@@ -4202,7 +4630,7 @@
     const value = el.inviteLink.value;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(value)
-        .then(() => showToast("Enlace copiado. Ya puedes pegarlo en Slack."))
+        .then(() => showToast(t("Enlace copiado. Ya puedes pegarlo en Slack.", "Link copied. You can now paste it into Slack.")))
         .catch(() => fallbackCopy(value));
     } else {
       fallbackCopy(value);
@@ -4216,7 +4644,7 @@
     const mode = PLAY_MODES.indexOf(state.mode) !== -1 ? state.mode : "sprint";
     const duration = Math.max(1000, Date.now() - state.startedAt);
     el.submitScoreBtn.disabled = true;
-    el.submitScoreBtn.textContent = "Publicando…";
+    el.submitScoreBtn.textContent = t("Publicando…", "Publishing…");
     try {
       const data = await apiFetch("/api/scores", {
         method: "POST",
@@ -4230,10 +4658,12 @@
       });
       state.scoreSubmitted = true;
       updateResultApiButtons();
-      showToast(data.weekly_rank ? "Guardado · puesto #" + data.weekly_rank + " esta semana" : "Partida publicada en la liga");
+      showToast(data.weekly_rank
+        ? t("Guardado · puesto #" + data.weekly_rank + " esta semana", "Saved · rank #" + data.weekly_rank + " this week")
+        : t("Partida publicada en la liga", "Game published to the league"));
     } catch (error) {
       el.submitScoreBtn.disabled = false;
-      el.submitScoreBtn.textContent = "Publicar en la liga";
+      el.submitScoreBtn.textContent = t("Publicar en la liga", "Publish to league");
       showToast(error.message);
     }
   }
@@ -4267,7 +4697,7 @@
     state.scoreSubmitted = false;
 
     el.newAchievements.hidden = true;
-    el.modeBadge.textContent = type === "daily" ? "Reto diario" : "Reto";
+    el.modeBadge.textContent = type === "daily" ? t("Reto diario", "Daily challenge") : t("Reto", "Challenge");
     updateScore();
     updateStreak();
     showView("game");
@@ -4303,13 +4733,21 @@
     el.feedback.hidden = false;
     el.feedback.className = "feedback pending";
     el.feedbackIcon.textContent = isTimeout ? "!" : "…";
-    el.feedbackTitle.textContent = isTimeout ? "Sin respuesta" : "Respuesta guardada";
+    el.feedbackTitle.textContent = isTimeout
+      ? t("Sin respuesta", "No answer")
+      : t("Respuesta guardada", "Answer saved");
     el.pointsEarned.hidden = true;
-    el.feedbackCopy.textContent = "La corrección y la explicación llegarán al enviar el reto.";
-    el.explainText.textContent = "En este modo las respuestas se corrigen al final para no revelar el resultado.";
+    el.feedbackCopy.textContent = t(
+      "La corrección y la explicación llegarán al enviar el reto.",
+      "The correction and explanation will arrive when you submit the challenge."
+    );
+    el.explainText.textContent = t(
+      "En este modo las respuestas se corrigen al final para no revelar el resultado.",
+      "In this mode answers are marked at the end so the result is not revealed."
+    );
     el.nextBtn.innerHTML = state.index === state.questions.length - 1
-      ? 'Enviar respuestas <span aria-hidden="true">→</span>'
-      : 'Siguiente <span aria-hidden="true">→</span>';
+      ? t('Enviar respuestas <span aria-hidden="true">→</span>', 'Submit answers <span aria-hidden="true">→</span>')
+      : t('Siguiente <span aria-hidden="true">→</span>', 'Next <span aria-hidden="true">→</span>');
     updateScore();
     updateStreak();
     updateLifelines();
@@ -4321,7 +4759,7 @@
     const remote = state.remote;
     remote.submitting = true;
     el.nextBtn.disabled = true;
-    el.nextBtn.textContent = "Enviando…";
+    el.nextBtn.textContent = t("Enviando…", "Sending…");
 
     const endpoint = remote.type === "daily"
       ? "/api/daily/submit"
@@ -4371,7 +4809,7 @@
     } catch (error) {
       remote.submitting = false;
       el.nextBtn.disabled = false;
-      el.nextBtn.textContent = "Reintentar envío";
+      el.nextBtn.textContent = t("Reintentar envío", "Retry submission");
       el.feedbackCopy.textContent = error.message + " Puedes reintentar el envío.";
       showToast(error.message);
     }
@@ -4384,14 +4822,20 @@
     }
     const result = state.remote.result;
     const isDaily = state.remote.type === "daily";
-    const title = isDaily ? "Reto diario" : "Reto de " + (state.remote.challenge ? state.remote.challenge.creator : "un compañero");
+    const title = isDaily
+      ? t("Reto diario", "Daily challenge")
+      : t(
+        "Reto de " + (state.remote.challenge ? state.remote.challenge.creator : "un compañero"),
+        "Challenge from " + (state.remote.challenge ? state.remote.challenge.creator : "a colleague")
+      );
     const rankText = result.rank
-      ? "Puesto #" + result.rank + " de " + (result.attempts || "?")
+      ? t("Puesto #" + result.rank + " de " + (result.attempts || "?"),
+          "Rank #" + result.rank + " of " + (result.attempts || "?"))
       : "";
     const rows = (result.leaderboard || []).slice(0, 3).map((entry) => (
       '<div class="remote-summary-row' + (entry.is_me ? " is-me" : "") + '">' +
         '<span>#' + entry.rank + '</span>' +
-        '<span>' + escapeHTML(entry.nickname) + (entry.is_me ? " · tú" : "") + '</span>' +
+        '<span>' + escapeHTML(entry.nickname) + (entry.is_me ? t(" · tú", " · you") : "") + '</span>' +
         '<span>' + formatScore(entry.score) + ' pts</span>' +
       '</div>'
     )).join("");
@@ -4478,8 +4922,10 @@
   function renderSound() {
     el.soundBtn.classList.toggle("is-muted", !state.soundOn);
     el.soundBtn.setAttribute("aria-pressed", String(state.soundOn));
-    el.soundBtn.setAttribute("aria-label", state.soundOn ? "Sonido: desactivar" : "Silencio: activar sonido");
-    el.soundLabel.textContent = state.soundOn ? "Sonido" : "Silencio";
+    el.soundBtn.setAttribute("aria-label", state.soundOn
+      ? t("Sonido: desactivar", "Sound: mute")
+      : t("Silencio: activar sonido", "Muted: enable sound"));
+    el.soundLabel.textContent = state.soundOn ? t("Sonido", "Sound") : t("Silencio", "Muted");
   }
 
   function selectMode(mode) {
@@ -4492,8 +4938,12 @@
     });
 
     const config = MODES[mode];
-    el.startBtnLabel.textContent = "Empezar " + config.label.toLowerCase();
-    el.bestModeLabel.textContent = "Récord en " + config.label;
+    el.startBtnLabel.textContent = isEnglish()
+      ? "Start " + config.labelEn.toLowerCase()
+      : "Empezar " + config.label.toLowerCase();
+    el.bestModeLabel.textContent = isEnglish()
+      ? "Best in " + config.labelEn
+      : "Récord en " + config.label;
     const best = getBest(mode);
     el.bestValue.textContent = best > 0 ? formatScore(best) + " pts" : "—";
   }
@@ -4504,6 +4954,7 @@
     el.resultView.hidden = name !== "result";
     el.progressBtn.hidden = name === "game";
     el.leagueBtn.hidden = !API_ENABLED || name === "game";
+    el.langBtn.hidden = name !== "start";
     window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
   }
 
@@ -4515,7 +4966,7 @@
     if (mode === "repaso") {
       questions = getDueQuestions(config.count);
       if (questions.length === 0) {
-        showToast("No hay repasos pendientes");
+        showToast(t("No hay repasos pendientes", "Nothing to review right now"));
         updateProgressUI();
         return false;
       }
@@ -4547,7 +4998,7 @@
 
     el.newAchievements.hidden = true;
     el.remoteSummary.hidden = true;
-    el.modeBadge.textContent = config.label;
+    el.modeBadge.textContent = isEnglish() ? config.labelEn : config.label;
     updateScore();
     updateStreak();
     updateProgressUI();
@@ -4598,10 +5049,10 @@
     el.counter.textContent = (state.index + 1) + " / " + state.questions.length;
     el.progressFill.style.width = ((state.index / state.questions.length) * 100) + "%";
 
-    el.categoryPill.textContent = category.label;
+    el.categoryPill.textContent = categoryLabel(question.cat);
     el.categoryPill.style.setProperty("--cat-color", category.color);
     el.categoryPill.style.setProperty("--cat-tint", category.tint);
-    el.diffPill.textContent = "Dificultad · " + question.diff;
+    el.diffPill.textContent = t("Dificultad · ", "Difficulty · ") + diffLabel(question.diff);
 
     el.questionText.textContent = question.q;
     el.options.innerHTML = question.options.map((option, index) => (
@@ -4673,7 +5124,7 @@
   function updateStreak() {
     el.streakValue.textContent = state.streak;
     el.streakChip.classList.toggle("is-hot", state.streak >= 2);
-    el.streakChip.setAttribute("aria-label", "Racha actual: " + state.streak);
+    el.streakChip.setAttribute("aria-label", t("Racha actual: " + state.streak, "Current streak: " + state.streak));
   }
 
   function updateLifelines() {
@@ -4793,34 +5244,34 @@
     if (isSkip) {
       el.feedback.className = "feedback skip";
       el.feedbackIcon.textContent = "↷";
-      el.feedbackTitle.textContent = "Pregunta saltada";
-      el.feedbackCopy.textContent = "No suma puntos, pero te llevas la explicación para la próxima.";
+      el.feedbackTitle.textContent = t("Pregunta saltada", "Question skipped");
+      el.feedbackCopy.textContent = t("No suma puntos, pero te llevas la explicación para la próxima.", "No points, but you get the explanation for next time.");
     } else if (isTimeout) {
       el.feedback.className = "feedback wrong";
       el.feedbackIcon.textContent = "!";
-      el.feedbackTitle.textContent = "Se acabó el tiempo";
-      el.feedbackCopy.textContent = "La respuesta correcta era la " + LETTERS[question.answer] + ".";
+      el.feedbackTitle.textContent = t("Se acabó el tiempo", "Time's up");
+      el.feedbackCopy.textContent = t("La respuesta correcta era la " + LETTERS[question.answer] + ".", "The correct answer was " + LETTERS[question.answer] + ".");
     } else if (isCorrect) {
       el.feedback.className = "feedback correct";
       el.feedbackIcon.textContent = "✓";
-      el.feedbackTitle.textContent = "¡Correcto!";
-      el.feedbackCopy.textContent = "Buen criterio. Sumas puntos y mantienes la racha.";
+      el.feedbackTitle.textContent = t("¡Correcto!", "Correct!");
+      el.feedbackCopy.textContent = t("Buen criterio. Sumas puntos y mantienes la racha.", "Good judgment. You score points and keep the streak.");
       el.pointsEarned.hidden = false;
       el.pointsEarned.textContent = "+" + formatScore(earned) + " pts";
     } else {
       el.feedback.className = "feedback wrong";
       el.feedbackIcon.textContent = "×";
-      el.feedbackTitle.textContent = "No era esa";
-      el.feedbackCopy.textContent = "La respuesta correcta era la " + LETTERS[question.answer] + ".";
+      el.feedbackTitle.textContent = t("No era esa", "Not quite");
+      el.feedbackCopy.textContent = t("La respuesta correcta era la " + LETTERS[question.answer] + ".", "The correct answer was " + LETTERS[question.answer] + ".");
       if (selectedIndex === null) {
-        el.feedbackCopy.textContent = "No respondiste a tiempo. La respuesta correcta era la " + LETTERS[question.answer] + ".";
+        el.feedbackCopy.textContent = t("No respondiste a tiempo. La respuesta correcta era la " + LETTERS[question.answer] + ".", "You did not answer in time. The correct answer was " + LETTERS[question.answer] + ".");
       }
     }
 
     el.explainText.textContent = question.explain;
     el.nextBtn.innerHTML = state.index === state.questions.length - 1
-      ? 'Ver resultados <span aria-hidden="true">→</span>'
-      : 'Siguiente <span aria-hidden="true">→</span>';
+      ? t('Ver resultados <span aria-hidden="true">→</span>', 'View results <span aria-hidden="true">→</span>')
+      : t('Siguiente <span aria-hidden="true">→</span>', 'Next <span aria-hidden="true">→</span>');
   }
 
   function nextQuestion() {
@@ -4851,7 +5302,7 @@
 
     state.lifelines.fifty = true;
     updateLifelines();
-    showToast("50:50 · dos opciones descartadas");
+    showToast(t("50:50 · dos opciones descartadas", "50:50 · two options removed"));
     playTone("pop");
   }
 
@@ -4862,7 +5313,7 @@
     state.timeLeft += 10;
     renderTimer();
     updateLifelines();
-    showToast("+10 segundos añadidos");
+    showToast(t("+10 segundos añadidos", "+10 seconds added"));
     playTone("pop");
   }
 
@@ -4876,36 +5327,48 @@
     if (percentage === 100) {
       return {
         title: "Cuadre perfecto",
-        message: "Debe y haber en perfecta armonía. Tienes el PGC en la cabeza y no se te escapa un asiento."
+        titleEn: "Perfect balance",
+        message: "Debe y haber en perfecta armonía. Tienes el PGC en la cabeza y no se te escapa un asiento.",
+        messageEn: "Debits and credits in perfect harmony. You know the PGC inside out and no entry escapes you."
       };
     }
     if (percentage >= 90) {
       return {
         title: "Maestro del PGC",
-        message: "Nivel de controller. Te mueves por la contabilidad española con soltura y criterio."
+        titleEn: "PGC master",
+        message: "Nivel de controller. Te mueves por la contabilidad española con soltura y criterio.",
+        messageEn: "Controller level. You move through Spanish accounting with confidence and good judgment."
       };
     }
     if (percentage >= 75) {
       return {
         title: "Técnico contable",
-        message: "Base sólida. Repasa los detalles que se te han escapado y el siguiente cuadre es tuyo."
+        titleEn: "Accounting technician",
+        message: "Base sólida. Repasa los detalles que se te han escapado y el siguiente cuadre es tuyo.",
+        messageEn: "Solid foundation. Review the details you missed and the next balance is yours."
       };
     }
     if (percentage >= 60) {
       return {
         title: "Auxiliar prometedor",
-        message: "Vas por buen camino. Las explicaciones de esta partida son tu mejor asiento de ajuste."
+        titleEn: "Promising assistant",
+        message: "Vas por buen camino. Las explicaciones de esta partida son tu mejor asiento de ajuste.",
+        messageEn: "You are on the right track. The explanations in this game are your best adjusting entry."
       };
     }
     if (percentage >= 40) {
       return {
         title: "Aprendiz de asientos",
-        message: "Ya distingues el debe del haber. Toca repasar los fundamentos y volver a intentarlo."
+        titleEn: "Entry apprentice",
+        message: "Ya distingues el debe del haber. Toca repasar los fundamentos y volver a intentarlo.",
+        messageEn: "You can tell debits from credits. Time to review the basics and try again."
       };
     }
     return {
       title: "Primera toma de contacto",
-      message: "Todo gran balance empieza con un primer asiento. Lee las explicaciones y dale otra vuelta."
+      titleEn: "First contact",
+      message: "Todo gran balance empieza con un primer asiento. Lee las explicaciones y dale otra vuelta.",
+      messageEn: "Every great balance sheet starts with a first entry. Read the explanations and go again."
     };
   }
 
@@ -4931,8 +5394,8 @@
 
     el.resultPct.textContent = percentage + "%";
     el.resultRing.style.setProperty("--pct", percentage);
-    el.resultRank.textContent = rank.title;
-    el.resultMsg.textContent = rank.message;
+    el.resultRank.textContent = isEnglish() ? rank.titleEn : rank.title;
+    el.resultMsg.textContent = isEnglish() ? rank.messageEn : rank.message;
 
     let isRecord = false;
     if (!isSpecial) {
@@ -4943,12 +5406,12 @@
     el.newRecord.hidden = !isRecord;
 
     const stats = [
-      ["Puntos", formatScore(state.score)],
-      ["Aciertos", state.correct + "/" + total],
-      ["Fallos", String(state.wrong)],
-      ["Saltadas", String(state.skipped)],
-      ["Racha máx.", String(state.maxStreak)],
-      ["Tiempo", minutes + ":" + seconds]
+      [t("Puntos", "Points"), formatScore(state.score)],
+      [t("Aciertos", "Correct"), state.correct + "/" + total],
+      [t("Fallos", "Wrong"), String(state.wrong)],
+      [t("Saltadas", "Skipped"), String(state.skipped)],
+      [t("Racha máx.", "Best streak"), String(state.maxStreak)],
+      [t("Tiempo", "Time"), minutes + ":" + seconds]
     ];
     el.resultStats.innerHTML = stats.map((stat) => (
       '<div class="stat"><strong>' + stat[1] + '</strong><span>' + stat[0] + '</span></div>'
@@ -4963,8 +5426,8 @@
     });
 
     el.replayBtn.textContent = isReview
-      ? "Repasar otra vez"
-      : (isRemote ? "Volver al inicio" : "Jugar otra vez");
+      ? t("Repasar otra vez", "Review again")
+      : (isRemote ? t("Volver al inicio", "Back to start") : t("Jugar otra vez", "Play again"));
     renderReview();
     renderRemoteSummary();
     renderNewAchievements(unlocked);
@@ -4988,21 +5451,24 @@
     const total = state.questions.length;
 
     el.reviewCount.textContent = failed.length === 0
-      ? "Sin fallos"
-      : failed.length + " de " + total;
+      ? t("Sin fallos", "No mistakes")
+      : t(failed.length + " de " + total, failed.length + " of " + total);
 
     if (failed.length === 0) {
       el.reviewList.innerHTML = (
         '<div class="review-perfect"><span aria-hidden="true">✓</span>' +
-        '<div>Pleno al ' + (total > 0 ? "100" : "0") + '%. No hay nada que repasar: esta partida ha cuadrado a la primera.</div></div>'
+        '<div>' + t(
+          "Pleno al " + (total > 0 ? "100" : "0") + "%. No hay nada que repasar: esta partida ha cuadrado a la primera.",
+          "Perfect " + (total > 0 ? "100" : "0") + "%. Nothing to review: this game balanced first time."
+        ) + '</div></div>'
       );
       return;
     }
 
     el.reviewList.innerHTML = failed.map((answer) => {
-      let yourAnswer = "Sin responder";
+      let yourAnswer = t("Sin responder", "No answer");
       if (answer.skipped) {
-        yourAnswer = "Saltada";
+        yourAnswer = t("Saltada", "Skipped");
       } else if (!answer.timedOut && answer.selected !== null) {
         yourAnswer = LETTERS[answer.selected] + ". " + answer.question.options[answer.selected];
       }
@@ -5012,11 +5478,11 @@
           '<summary>' +
             '<span class="review-status" aria-hidden="true">×</span>' +
             '<span>' + escapeHTML(answer.question.q) + '</span>' +
-            '<span class="review-cat">' + escapeHTML(CATEGORIES[answer.question.cat].short) + '</span>' +
+            '<span class="review-cat">' + escapeHTML(categoryLabel(answer.question.cat, true)) + '</span>' +
           '</summary>' +
           '<div class="review-body">' +
-            '<div class="review-answer"><span>Tu respuesta</span><div>' + escapeHTML(yourAnswer) + '</div></div>' +
-            '<div class="review-answer correct"><span>Correcta</span><div>' +
+            '<div class="review-answer"><span>' + t("Tu respuesta", "Your answer") + '</span><div>' + escapeHTML(yourAnswer) + '</div></div>' +
+            '<div class="review-answer correct"><span>' + t("Correcta", "Correct") + '</span><div>' +
               escapeHTML(LETTERS[answer.question.answer] + ". " + answer.question.options[answer.question.answer]) +
             '</div></div>' +
             '<p>' + escapeHTML(answer.question.explain) + '</p>' +
@@ -5029,6 +5495,10 @@
   function shareMessage() {
     const total = state.questions.length;
     const percentage = total > 0 ? Math.round((state.correct / total) * 100) : 0;
+    if (isEnglish()) {
+      return "I scored " + formatScore(state.score) + " points (" + percentage +
+        "% correct) in CUADRA, the Spanish accounting game. Can you beat me? " + GAME_URL;
+    }
     return "He sacado " + formatScore(state.score) + " puntos (" + percentage +
       "% de aciertos) en CUADRA, el juego de contabilidad española. ¿Puedes superarme? " + GAME_URL;
   }
@@ -5109,22 +5579,22 @@
         context.textAlign = "left";
         context.fillStyle = "#5f6c65";
         context.font = "800 14px " + sans;
-        context.fillText("RESULTADO DE LA PARTIDA", 64, 164);
+        context.fillText(t("RESULTADO DE LA PARTIDA", "GAME RESULT"), 64, 164);
 
         context.fillStyle = "#15221e";
         context.font = "600 105px " + display;
         context.fillText(formatScore(state.score), 62, 284);
         context.fillStyle = "#5f6c65";
         context.font = "800 14px " + sans;
-        context.fillText("PUNTOS", 66, 310);
+        context.fillText(t("PUNTOS", "POINTS"), 66, 310);
 
         context.fillStyle = "#bd1f35";
-        drawFittedText(context, rank.title, 64, 382, 650, 44, 24, "600", display);
+        drawFittedText(context, isEnglish() ? rank.titleEn : rank.title, 64, 382, 650, 44, 24, "600", display);
 
         context.fillStyle = "#35443e";
         context.font = "700 15px " + sans;
-        const date = new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
-        context.fillText(MODES[state.mode].label.toUpperCase() + " · " + date.toUpperCase(), 64, 442);
+        const date = new Date().toLocaleDateString(isEnglish() ? "en-GB" : "es-ES", { day: "2-digit", month: "long", year: "numeric" });
+        context.fillText(modeLabel(state.mode).toUpperCase() + " · " + date.toUpperCase(), 64, 442);
 
         context.strokeStyle = "rgba(21, 34, 30, .16)";
         context.beginPath();
@@ -5134,9 +5604,9 @@
 
         context.fillStyle = "#5f6c65";
         context.font = "700 12px " + sans;
-        context.fillText("ACIERTOS", 64, 504);
-        context.fillText("RACHA MÁX.", 244, 504);
-        context.fillText("LOGROS", 444, 504);
+        context.fillText(t("ACIERTOS", "CORRECT"), 64, 504);
+        context.fillText(t("RACHA MÁX.", "BEST STREAK"), 244, 504);
+        context.fillText(t("LOGROS", "BADGES"), 444, 504);
         context.fillStyle = "#15221e";
         context.font = "700 22px " + mono;
         context.fillText(state.correct + "/" + total, 64, 532);
@@ -5164,21 +5634,21 @@
         context.fillText(percentage + "%", cx, cy + 18);
         context.fillStyle = "#5f6c65";
         context.font = "800 11px " + sans;
-        context.fillText("ACIERTOS", cx, cy + 46);
+        context.fillText(t("ACIERTOS", "CORRECT"), cx, cy + 46);
 
         context.fillStyle = "#0c3b32";
         context.fillRect(0, 560, width, 70);
         context.textAlign = "left";
         context.fillStyle = "#ffffff";
         context.font = "800 12px " + sans;
-        context.fillText("JUEGA TÚ TAMBIÉN", 64, 588);
+        context.fillText(t("JUEGA TÚ TAMBIÉN", "PLAY TOO"), 64, 588);
         context.fillStyle = "rgba(255,255,255,.72)";
         context.font = "600 16px " + sans;
         context.fillText(GAME_URL.replace("https://", ""), 64, 612);
         context.textAlign = "right";
         context.fillStyle = "rgba(255,255,255,.58)";
         context.font = "700 11px " + mono;
-        context.fillText("CUADRA · CONTABILIDAD ESPAÑOLA", 1136, 608);
+        context.fillText(t("CUADRA · CONTABILIDAD ESPAÑOLA", "CUADRA · SPANISH ACCOUNTING"), 1136, 608);
 
         canvas.toBlob((blob) => {
           if (blob) resolve(blob);
@@ -5224,7 +5694,7 @@
 
       openSharePreview(blob, text);
     } catch (error) {
-      showToast("No se pudo generar la tarjeta");
+      showToast(t("No se pudo generar la tarjeta", "Could not generate the card"));
     } finally {
       el.shareBtn.disabled = false;
       el.shareBtn.textContent = originalLabel;
@@ -5235,7 +5705,7 @@
     const text = shareTextValue || shareMessage();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text)
-        .then(() => showToast("Texto copiado. Ya puedes pegarlo en Slack."))
+        .then(() => showToast(t("Texto copiado. Ya puedes pegarlo en Slack.", "Text copied. You can now paste it into Slack.")))
         .catch(() => fallbackCopy(text));
     } else {
       fallbackCopy(text);
@@ -5252,9 +5722,9 @@
     textarea.select();
     try {
       document.execCommand("copy");
-      showToast("Texto copiado. Ya puedes pegarlo en Slack.");
+      showToast(t("Texto copiado. Ya puedes pegarlo en Slack.", "Text copied. You can now paste it into Slack."));
     } catch (error) {
-      showToast("No se pudo copiar automáticamente");
+      showToast(t("No se pudo copiar automáticamente", "Could not copy automatically"));
     }
     textarea.remove();
   }
@@ -5392,6 +5862,7 @@
     el.reviewBtn.addEventListener("click", startReview);
     el.shareBtn.addEventListener("click", shareResult);
     el.copyResultBtn.addEventListener("click", copyShareText);
+    el.langBtn.addEventListener("click", () => setLanguage(isEnglish() ? "es" : "en"));
     el.leagueBtn.addEventListener("click", () => openLeagueModal("normal"));
     el.dailyCard.addEventListener("click", startDaily);
     el.submitScoreBtn.addEventListener("click", submitScore);
@@ -5459,7 +5930,9 @@
   }
 
   state.soundOn = storageGet("cuadra-sound", "on") !== "off";
+  currentLang = storageGet(LANG_KEY, "es") === "en" ? "en" : "es";
   state.player = loadPlayer();
+  applyStaticLanguage();
   bindEvents();
   renderSound();
   selectMode("sprint");

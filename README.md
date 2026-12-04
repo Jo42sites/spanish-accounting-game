@@ -13,6 +13,7 @@ funciones sociales quedan ocultas y la partida sigue siendo local.
 ## Contenido
 
 - 40 preguntas fijas explicadas más variantes numéricas generadas en cada partida.
+- Interfaz y preguntas en español o inglés con el selector ES/EN.
 - Respuestas y opciones barajadas para evitar memorizar posiciones.
 - 3 modos: Sprint (10), Examen (15) y Experto (20).
 - Temporizador, rachas, comodines 50:50, +10 s y saltar.
@@ -141,9 +142,9 @@ cd server
 | `POST` | `/api/scores` | Publicar resultado local |
 | `GET` | `/api/leaderboard` | Liga semanal/histórica por modo |
 | `GET` | `/api/daily/status` | Estado del reto diario |
-| `POST` | `/api/daily/start` | Iniciar reto diario |
+| `POST` | `/api/daily/start` | Iniciar reto diario (`lang`: `es`/`en`) |
 | `POST` | `/api/daily/submit` | Corregir reto diario en servidor |
-| `POST` | `/api/challenges` | Crear enlace de reto |
+| `POST` | `/api/challenges` | Crear enlace de reto (`lang`: `es`/`en`) |
 | `GET` | `/api/challenges/{code}` | Ver reto y ranking |
 | `POST` | `/api/challenges/{code}/start` | Empezar reto |
 | `POST` | `/api/challenges/{code}/submit` | Corregir reto |

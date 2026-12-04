@@ -100,6 +100,35 @@ def test_daily_challenge_is_one_attempt(client, player):
     assert status["rank"] == 1
 
 
+def test_english_daily_and_challenge(client):
+    registered = client.post("/api/players", json={"nickname": "English Player"})
+    assert registered.status_code == 201
+    headers = {"Authorization": "Bearer " + registered.json()["token"]}
+
+    daily = client.post("/api/daily/start", headers=headers, json={"lang": "en"})
+    assert daily.status_code == 200
+    first_question = daily.json()["questions"][0]["q"]
+    assert "¿" not in first_question
+
+    submitted = client.post(
+        "/api/daily/submit",
+        headers=headers,
+        json={"session_id": daily.json()["session_id"], "answers": [None] * daily.json()["total"]},
+    )
+    assert submitted.status_code == 200
+
+    challenge = client.post(
+        "/api/challenges",
+        headers=headers,
+        json={"mode": "sprint", "lang": "en"},
+    )
+    assert challenge.status_code == 201
+    code = challenge.json()["code"]
+    started = client.post("/api/challenges/" + code + "/start", headers=headers)
+    assert started.status_code == 200
+    assert "¿" not in started.json()["questions"][0]["q"]
+
+
 def test_challenge_flow(client, player):
     created = client.post(
         "/api/challenges",
