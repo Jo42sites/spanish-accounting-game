@@ -74,11 +74,11 @@ gratuito de Render y una base Postgres gratuita de Neon, sin disco persistente.
    - `SLACK_ADMIN_TOKEN`: se genera automáticamente en el Blueprint.
    - `FRONTEND_ORIGINS`: `https://jo42sites.github.io`.
 4. Copia la URL HTTPS del servicio, por ejemplo
-   `https://cuadra-api.onrender.com`.
+   `https://cuadra-api-108s.onrender.com`.
 5. En `index.html`, cambia:
 
 ```html
-<meta name="cuadra-api" content="https://cuadra-api.onrender.com">
+<meta name="cuadra-api" content="https://cuadra-api-108s.onrender.com">
 ```
 
 6. Publica el cambio en GitHub Pages.
@@ -120,7 +120,7 @@ Command:  python slack_daily.py
 Alternativamente, llama al endpoint administrativo:
 
 ```bash
-curl -X POST https://cuadra-api.onrender.com/api/slack/daily \
+curl -X POST https://cuadra-api-108s.onrender.com/api/slack/daily \
   -H "X-Admin-Token: $SLACK_ADMIN_TOKEN"
 ```
 
