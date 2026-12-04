@@ -102,22 +102,20 @@ local, si no defines `DATABASE_URL`, usa SQLite con WAL.
 El reto diario se genera en el servidor a las 00:00 de `Europe/Madrid` y es el
 mismo para todos. Cada jugador tiene un intento.
 
-Para publicar el reto en Slack, programa `server/slack_daily.py` una vez al día
-(lunes a viernes):
+El repositorio incluye el workflow `.github/workflows/slack-daily.yml`, que
+publica el reto de lunes a viernes a las 07:00 UTC. Solo necesita el secreto de
+repositorio `SLACK_WEBHOOK_URL` en **Settings → Secrets and variables →
+Actions**. También se puede ejecutar manualmente desde **Actions → Slack daily
+challenge → Run workflow**.
+
+Alternativas manuales:
 
 ```bash
 cd server
 python slack_daily.py
 ```
 
-Puedes usar un **Render Cron Job** con:
-
-```text
-Schedule: 0 8 * * 1-5
-Command:  python slack_daily.py
-```
-
-Alternativamente, llama al endpoint administrativo:
+O llamar al endpoint administrativo:
 
 ```bash
 curl -X POST https://cuadra-api-108s.onrender.com/api/slack/daily \
