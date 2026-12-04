@@ -1,0 +1,24 @@
+name: Slack daily challenge
+
+on:
+  schedule:
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post daily challenge to Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          today=$(TZ=Europe/Madrid date +%Y-%m-%d)
+          message=":bar_chart: *Reto diario CUADRA* · ${today}
+          10 preguntas de contabilidad española. El mismo reto para todo el equipo.
+          Juega aquí: https://jo42sites.github.io/spanish-accounting-game/?daily=1
+          Después comparte tu resultado o reta a alguien con un enlace."
+          payload=$(jq -n --arg text "$message" '{text: $text}')
+          curl -fsS -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
