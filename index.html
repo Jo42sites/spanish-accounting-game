@@ -5930,7 +5930,12 @@
   }
 
   state.soundOn = storageGet("cuadra-sound", "on") !== "off";
-  currentLang = storageGet(LANG_KEY, "es") === "en" ? "en" : "es";
+  const initialParams = new URLSearchParams(window.location.search);
+  const requestedLang = initialParams.get("lang");
+  currentLang = requestedLang === "en" || requestedLang === "es"
+    ? requestedLang
+    : (storageGet(LANG_KEY, "es") === "en" ? "en" : "es");
+  if (requestedLang === "en" || requestedLang === "es") storageSet(LANG_KEY, currentLang);
   state.player = loadPlayer();
   applyStaticLanguage();
   bindEvents();

@@ -580,7 +580,7 @@ def create_challenge(payload: ChallengeCreate, player=Depends(current_player)):
         "code": code,
         "mode": payload.mode,
         "total": total,
-        "url": GAME_URL.rstrip("/") + "/?reto=" + code,
+        "url": GAME_URL.rstrip("/") + "/?reto=" + code + "&lang=" + payload.lang,
     }
 
 
