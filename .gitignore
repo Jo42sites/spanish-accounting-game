@@ -1,0 +1,8 @@
+.DS_Store
+server/.venv/
+server/data/
+server/__pycache__/
+server/**/__pycache__/
+server/.pytest_cache/
+*.pyc
+.pytest_cache/

@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f3e9">
 <meta name="description" content="Juego de preguntas para poner a prueba tus conocimientos de contabilidad española: PGC, asientos, IVA, amortizaciones y análisis financiero.">
+<meta name="cuadra-api" content="">
 <title>CUADRA — Juego de contabilidad española</title>
 <style>
   :root {
@@ -1803,6 +1804,294 @@
     line-height: 1.5;
   }
 
+  .daily-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    margin: 9px 0 0;
+    padding: 12px;
+    border: 1px solid #b7d2c1;
+    border-radius: 14px;
+    background: #eef7f1;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, transform .2s;
+  }
+
+  .daily-card:hover {
+    border-color: var(--green-2);
+    background: #e4f3e9;
+    transform: translateY(-1px);
+  }
+
+  .daily-card-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 17px;
+  }
+
+  .daily-card-copy { min-width: 0; }
+
+  .daily-card-copy span {
+    display: block;
+    color: var(--green-2);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+  }
+
+  .daily-card-copy strong {
+    display: block;
+    overflow: hidden;
+    margin-top: 3px;
+    color: var(--ink-soft);
+    font-size: 10px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .daily-card-cta {
+    color: var(--green-2);
+    font-size: 9px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+
+  .remote-summary {
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid #c7d9cf;
+    border-radius: 14px;
+    background: #f1f8f3;
+  }
+
+  .remote-summary-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .remote-summary-head strong {
+    color: var(--green-2);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .remote-summary-head span {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+  }
+
+  .remote-summary-list { display: grid; gap: 4px; }
+
+  .remote-summary-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    gap: 8px;
+    padding: 4px 0;
+    color: var(--ink-soft);
+    font-size: 10px;
+  }
+
+  .remote-summary-row span:first-child {
+    color: var(--muted);
+    font-family: var(--font-mono);
+  }
+
+  .remote-summary-row span:last-child {
+    color: var(--green-2);
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .remote-summary-row.is-me { color: var(--green-2); font-weight: 800; }
+
+  .segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+  }
+
+  .segmented-btn {
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .segmented-btn.is-active {
+    background: var(--surface);
+    color: var(--green-2);
+    box-shadow: 0 1px 3px rgba(21, 34, 30, .12);
+  }
+
+  .league-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .league-content { min-height: 100px; }
+
+  .league-table { display: grid; gap: 5px; }
+
+  .league-row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 70px 66px;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+    font-size: 10px;
+  }
+
+  .league-row.is-me {
+    border-color: #a9cdb8;
+    background: #edf7f0;
+  }
+
+  .league-rank {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .league-name {
+    overflow: hidden;
+    color: var(--ink-soft);
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .league-score {
+    color: var(--green-2);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .league-correct {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-align: right;
+  }
+
+  .league-empty,
+  .league-loading {
+    padding: 26px 16px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .modal-copy {
+    margin: 0 0 16px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .player-form { display: grid; gap: 8px; }
+
+  .player-form label {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .player-form input,
+  .invite-row input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .player-form input:focus,
+  .invite-row input:focus {
+    border-color: var(--green-2);
+    outline: 2px solid rgba(27, 107, 87, .18);
+  }
+
+  .player-form .btn-primary { justify-self: start; margin-top: 5px; }
+
+  .form-error {
+    margin: 0;
+    color: var(--red);
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .invite-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .option.selected {
+    border-color: var(--gold);
+    background: #fdf6e4;
+    box-shadow: inset 0 0 0 1px var(--gold);
+  }
+
+  .option.selected .option-letter {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #fff;
+  }
+
+  .feedback.pending {
+    border-color: var(--line);
+    background: #fbf7ee;
+  }
+
+  .feedback.pending .feedback-icon {
+    background: var(--gold);
+  }
+
   body.modal-open { overflow: hidden; }
 
   @keyframes viewIn {
@@ -1893,6 +2182,15 @@
     .review-callout { padding: 9px; }
     .review-callout-copy strong { font-size: 10px; }
     .review-callout-btn { padding: 7px 9px; }
+    .daily-card { padding: 9px; }
+    .daily-card-copy strong { font-size: 9px; }
+    .league-toolbar { align-items: flex-start; flex-direction: column; }
+    .league-row { grid-template-columns: 25px minmax(0, 1fr) 58px; }
+    .league-correct { display: none; }
+    .invite-row { grid-template-columns: 1fr; }
+    .invite-row .btn-primary { justify-self: start; }
+    .modal-actions .btn-primary,
+    .modal-actions .btn-secondary { flex: 1 1 150px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1918,12 +2216,16 @@
     </div>
   </div>
   <div class="top-actions">
-    <button class="icon-btn progress-btn" id="progressBtn" type="button" aria-haspopup="dialog" aria-label="Ver mi progreso">
+    <button class="icon-btn" id="leagueBtn" type="button" aria-haspopup="dialog" aria-label="Liga" hidden>
+      <span class="progress-icon" aria-hidden="true">▤</span>
+      <span class="icon-btn-label">Liga</span>
+    </button>
+    <button class="icon-btn progress-btn" id="progressBtn" type="button" aria-haspopup="dialog" aria-label="Progreso">
       <span class="progress-icon" aria-hidden="true">◔</span>
       <span class="icon-btn-label">Progreso</span>
       <span class="progress-badge" id="progressBadge" hidden>0</span>
     </button>
-    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Desactivar sonido">
+    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Sonido: desactivar">
       <span class="sound-icon" aria-hidden="true">♪</span>
       <span class="icon-btn-label" id="soundLabel">Sonido</span>
     </button>
@@ -1999,6 +2301,15 @@
           </div>
           <button class="review-callout-btn" id="reviewBtn" type="button" disabled>Repasar</button>
         </div>
+
+        <button class="daily-card" id="dailyCard" type="button" hidden>
+          <span class="daily-card-icon" aria-hidden="true">★</span>
+          <span class="daily-card-copy">
+            <span>Reto diario</span>
+            <strong id="dailyTitle">Cargando…</strong>
+          </span>
+          <span class="daily-card-cta" id="dailyCta">Jugar →</span>
+        </button>
 
         <div class="best-line">
           <span id="bestModeLabel">Récord en Sprint</span>
@@ -2106,10 +2417,14 @@
 
       <div class="result-stats" id="resultStats"></div>
 
+      <div class="remote-summary" id="remoteSummary" hidden></div>
+
       <div class="result-actions">
         <button class="btn-primary" id="replayBtn" type="button">Jugar otra vez</button>
         <button class="btn-secondary" id="changeModeBtn" type="button">Cambiar modo</button>
         <button class="btn-secondary" id="shareBtn" type="button">Compartir tarjeta</button>
+        <button class="btn-secondary" id="submitScoreBtn" type="button" hidden>Publicar en la liga</button>
+        <button class="btn-secondary" id="createChallengeBtn" type="button" hidden>Crear reto</button>
         <button class="btn-secondary" id="resultProgressBtn" type="button">Ver progreso</button>
       </div>
 
@@ -2176,6 +2491,91 @@
   </div>
 </div>
 
+<div class="modal" id="leagueModal" hidden>
+  <div class="modal-backdrop" data-close-modal="leagueModal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="leagueTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow" id="leagueKicker">Liga CUADRA</p>
+        <h2 id="leagueTitle">Liga semanal</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal="leagueModal" aria-label="Cerrar liga">×</button>
+    </div>
+    <div class="league-toolbar" id="leagueToolbar">
+      <div class="segmented" id="leaguePeriods" role="group" aria-label="Periodo">
+        <button class="segmented-btn is-active" type="button" data-league-period="week">Semana</button>
+        <button class="segmented-btn" type="button" data-league-period="all">Histórico</button>
+      </div>
+      <div class="segmented" id="leagueModes" role="group" aria-label="Modo">
+        <button class="segmented-btn is-active" type="button" data-league-mode="sprint">Sprint</button>
+        <button class="segmented-btn" type="button" data-league-mode="examen">Examen</button>
+        <button class="segmented-btn" type="button" data-league-mode="experto">Experto</button>
+      </div>
+    </div>
+    <div id="leagueContent" class="league-content"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="createChallengeBtnModal" type="button">Crear reto</button>
+      <button class="btn-secondary" type="button" data-close-modal="leagueModal">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="playerModal" hidden>
+  <div class="modal-backdrop" data-close-modal="playerModal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Liga y retos</p>
+        <h2 id="playerTitle">Elige tu nombre</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal="playerModal" aria-label="Cerrar">×</button>
+    </div>
+    <p class="modal-copy">Tu nombre aparecerá en la liga y en los retos. No necesitas contraseña: este navegador guarda tu identidad.</p>
+    <form id="playerForm" class="player-form">
+      <label for="nicknameInput">Nombre visible</label>
+      <input id="nicknameInput" name="nickname" type="text" minlength="2" maxlength="24" autocomplete="nickname" required placeholder="Ej. Ana Contable">
+      <p class="form-error" id="playerError" role="alert" hidden></p>
+      <button class="btn-primary" id="playerSubmitBtn" type="submit">Guardar nombre</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="challengeModal" hidden>
+  <div class="modal-backdrop" data-close-modal="challengeModal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="challengeTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Reto entre compañeros</p>
+        <h2 id="challengeTitle">Te han retado</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal="challengeModal" aria-label="Cerrar reto">×</button>
+    </div>
+    <div id="challengeContent"></div>
+    <div class="modal-actions">
+      <button class="btn-primary" id="acceptChallengeBtn" type="button">Aceptar reto</button>
+      <button class="btn-secondary" type="button" data-close-modal="challengeModal">Ahora no</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="inviteModal" hidden>
+  <div class="modal-backdrop" data-close-modal="inviteModal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Nuevo reto</p>
+        <h2 id="inviteTitle">Comparte el enlace</h2>
+      </div>
+      <button class="modal-close" type="button" data-close-modal="inviteModal" aria-label="Cerrar invitación">×</button>
+    </div>
+    <p class="modal-copy">Quien abra este enlace jugará exactamente el mismo reto. Solo se puede intentar una vez por persona.</p>
+    <div class="invite-row">
+      <input id="inviteLink" type="text" readonly aria-label="Enlace del reto">
+      <button class="btn-primary" id="copyInviteBtn" type="button">Copiar</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2194,12 +2594,19 @@
     sprint: { label: "Sprint", count: 10, seconds: 25, multiplier: 1 },
     examen: { label: "Examen", count: 15, seconds: 30, multiplier: 1.25 },
     experto: { label: "Experto", count: 20, seconds: 15, multiplier: 1.5 },
-    repaso: { label: "Repaso", count: 10, seconds: 30, multiplier: 1 }
+    repaso: { label: "Repaso", count: 10, seconds: 30, multiplier: 1 },
+    daily: { label: "Reto diario", count: 10, seconds: 30, multiplier: 1 },
+    challenge: { label: "Reto", count: 10, seconds: 30, multiplier: 1 }
   };
   const PLAY_MODES = ["sprint", "examen", "experto"];
+  const SPECIAL_MODES = ["repaso", "daily", "challenge"];
   const GAME_URL = "https://jo42sites.github.io/spanish-accounting-game/";
   const PROGRESS_KEY = "cuadra-progress-v1";
+  const PLAYER_KEY = "cuadra-player-v1";
   const REVIEW_INTERVALS = [1, 3, 7, 14, 30];
+  const API_META = document.querySelector('meta[name="cuadra-api"]');
+  const API_BASE = API_META && API_META.content ? API_META.content.trim().replace(/\/+$/, "") : "";
+  const API_ENABLED = Boolean(API_BASE);
 
   const QUESTIONS = [
     {
@@ -2898,11 +3305,16 @@
     startBtnLabel: document.getElementById("startBtnLabel"),
     bestModeLabel: document.getElementById("bestModeLabel"),
     bestValue: document.getElementById("bestValue"),
+    leagueBtn: document.getElementById("leagueBtn"),
+    dailyCard: document.getElementById("dailyCard"),
+    dailyTitle: document.getElementById("dailyTitle"),
+    dailyCta: document.getElementById("dailyCta"),
     progressBtn: document.getElementById("progressBtn"),
     progressBadge: document.getElementById("progressBadge"),
     reviewCallout: document.getElementById("reviewCallout"),
     reviewCalloutTitle: document.getElementById("reviewCalloutTitle"),
     reviewBtn: document.getElementById("reviewBtn"),
+    lifelines: document.querySelector(".lifelines"),
     soundBtn: document.getElementById("soundBtn"),
     soundLabel: document.getElementById("soundLabel"),
     backBtn: document.getElementById("backBtn"),
@@ -2937,7 +3349,10 @@
     replayBtn: document.getElementById("replayBtn"),
     changeModeBtn: document.getElementById("changeModeBtn"),
     shareBtn: document.getElementById("shareBtn"),
+    submitScoreBtn: document.getElementById("submitScoreBtn"),
+    createChallengeBtn: document.getElementById("createChallengeBtn"),
     resultProgressBtn: document.getElementById("resultProgressBtn"),
+    remoteSummary: document.getElementById("remoteSummary"),
     newAchievements: document.getElementById("newAchievements"),
     newAchievementsCount: document.getElementById("newAchievementsCount"),
     newAchievementsGrid: document.getElementById("newAchievementsGrid"),
@@ -2949,6 +3364,25 @@
     shareImage: document.getElementById("shareImage"),
     downloadCard: document.getElementById("downloadCard"),
     copyResultBtn: document.getElementById("copyResultBtn"),
+    leagueModal: document.getElementById("leagueModal"),
+    leagueKicker: document.getElementById("leagueKicker"),
+    leagueTitle: document.getElementById("leagueTitle"),
+    leagueToolbar: document.getElementById("leagueToolbar"),
+    leaguePeriods: document.getElementById("leaguePeriods"),
+    leagueModes: document.getElementById("leagueModes"),
+    leagueContent: document.getElementById("leagueContent"),
+    createChallengeBtnModal: document.getElementById("createChallengeBtnModal"),
+    playerModal: document.getElementById("playerModal"),
+    playerForm: document.getElementById("playerForm"),
+    nicknameInput: document.getElementById("nicknameInput"),
+    playerError: document.getElementById("playerError"),
+    playerSubmitBtn: document.getElementById("playerSubmitBtn"),
+    challengeModal: document.getElementById("challengeModal"),
+    challengeContent: document.getElementById("challengeContent"),
+    acceptChallengeBtn: document.getElementById("acceptChallengeBtn"),
+    inviteModal: document.getElementById("inviteModal"),
+    inviteLink: document.getElementById("inviteLink"),
+    copyInviteBtn: document.getElementById("copyInviteBtn"),
     toast: document.getElementById("toast"),
     confetti: document.getElementById("confetti")
   };
@@ -2972,7 +3406,13 @@
     soundOn: true,
     startedAt: 0,
     finished: false,
-    lifelines: { fifty: false, time: false, skip: false }
+    lifelines: { fifty: false, time: false, skip: false },
+    player: null,
+    remote: null,
+    dailyStatus: null,
+    scoreSubmitted: false,
+    lastPlayMode: "sprint",
+    league: { kind: "normal", period: "week", mode: "sprint" }
   };
 
   let audioCtx = null;
@@ -2982,6 +3422,8 @@
   let shareObjectUrl = null;
   let shareTextValue = "";
   let lastFocusedElement = null;
+  let playerResolver = null;
+  let currentChallenge = null;
 
   function storageGet(key, fallback) {
     try {
@@ -2998,6 +3440,222 @@
     } catch (error) {
       /* El juego sigue funcionando sin almacenamiento local. */
     }
+  }
+
+  function storageRemove(key) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch (error) {
+      /* Sin almacenamiento local. */
+    }
+  }
+
+  class ApiError extends Error {
+    constructor(status, message, data) {
+      super(message || "Error de conexión");
+      this.name = "ApiError";
+      this.status = status;
+      this.data = data;
+    }
+  }
+
+  function loadPlayer() {
+    const raw = storageGet(PLAYER_KEY, "");
+    if (!raw) return null;
+    try {
+      const player = JSON.parse(raw);
+      if (player && player.id && player.nickname && player.token) return player;
+    } catch (error) {
+      return null;
+    }
+    return null;
+  }
+
+  function savePlayer(player) {
+    state.player = player;
+    if (player) storageSet(PLAYER_KEY, JSON.stringify(player));
+    else storageRemove(PLAYER_KEY);
+  }
+
+  async function apiFetch(path, options, auth) {
+    if (!API_ENABLED) {
+      throw new ApiError(0, "La liga no está configurada.");
+    }
+
+    const requestOptions = options || {};
+    const headers = Object.assign({ "Content-Type": "application/json" }, requestOptions.headers || {});
+    if (auth !== false && state.player && state.player.token) {
+      headers.Authorization = "Bearer " + state.player.token;
+    }
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
+
+    try {
+      const response = await fetch(API_BASE + path, Object.assign({}, requestOptions, {
+        headers: headers,
+        signal: controller.signal
+      }));
+      const contentType = response.headers.get("content-type") || "";
+      const data = contentType.indexOf("application/json") !== -1 ? await response.json() : null;
+
+      if (!response.ok) {
+        if (response.status === 401 && auth !== false) {
+          savePlayer(null);
+        }
+        const detail = data && data.detail;
+        const message = typeof detail === "string"
+          ? detail
+          : (detail && detail.message) || "No se pudo completar la operación.";
+        throw new ApiError(response.status, message, data);
+      }
+      return data;
+    } catch (error) {
+      if (error instanceof ApiError) throw error;
+      if (error && error.name === "AbortError") {
+        throw new ApiError(0, "La liga tardó demasiado en responder.");
+      }
+      throw new ApiError(0, "No se pudo conectar con la liga.");
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  function openPlayerModal() {
+    if (!API_ENABLED) return Promise.resolve(null);
+    if (state.player && state.player.token) return Promise.resolve(state.player);
+
+    return new Promise((resolve) => {
+      playerResolver = resolve;
+      el.playerError.hidden = true;
+      el.playerError.textContent = "";
+      el.nicknameInput.value = "";
+      el.playerSubmitBtn.disabled = false;
+      openModal("playerModal");
+      window.setTimeout(() => el.nicknameInput.focus(), 80);
+    });
+  }
+
+  async function ensurePlayer() {
+    if (!API_ENABLED) {
+      showToast("La liga no está configurada");
+      return null;
+    }
+    if (state.player && state.player.token) return state.player;
+    return openPlayerModal();
+  }
+
+  async function handlePlayerSubmit(event) {
+    event.preventDefault();
+    const nickname = el.nicknameInput.value.trim();
+    if (nickname.length < 2) {
+      el.playerError.textContent = "Escribe un nombre de al menos 2 caracteres.";
+      el.playerError.hidden = false;
+      return;
+    }
+
+    el.playerSubmitBtn.disabled = true;
+    el.playerError.hidden = true;
+    try {
+      const data = await apiFetch("/api/players", {
+        method: "POST",
+        body: JSON.stringify({ nickname: nickname })
+      }, false);
+      const player = {
+        id: data.player.id,
+        nickname: data.player.nickname,
+        token: data.token
+      };
+      savePlayer(player);
+      const resolve = playerResolver;
+      playerResolver = null;
+      closeModal("playerModal");
+      if (resolve) resolve(player);
+      showToast("Hola, " + player.nickname);
+      refreshDailyStatus();
+    } catch (error) {
+      el.playerError.textContent = error.message;
+      el.playerError.hidden = false;
+    } finally {
+      el.playerSubmitBtn.disabled = false;
+    }
+  }
+
+  function updateApiUi() {
+    el.leagueBtn.hidden = !API_ENABLED;
+    el.dailyCard.hidden = !API_ENABLED;
+    if (!API_ENABLED) {
+      el.submitScoreBtn.hidden = true;
+      el.createChallengeBtn.hidden = true;
+    } else if (!el.resultView.hidden) {
+      updateResultApiButtons();
+    }
+  }
+
+  function renderDailyCard() {
+    if (!API_ENABLED) return;
+    if (!state.player) {
+      el.dailyTitle.textContent = "Elige tu nombre para jugar";
+      el.dailyCta.textContent = "Entrar →";
+      return;
+    }
+    const status = state.dailyStatus;
+    if (status && status.completed) {
+      el.dailyTitle.textContent = "Hoy: " + status.score + " pts · " + status.correct + "/" + status.total;
+      el.dailyCta.textContent = "Ver ranking →";
+    } else {
+      el.dailyTitle.textContent = "10 preguntas · mismo reto para todos";
+      el.dailyCta.textContent = "Jugar →";
+    }
+  }
+
+  async function refreshDailyStatus() {
+    if (!API_ENABLED) return;
+    if (!state.player || !state.player.token) {
+      state.dailyStatus = null;
+      renderDailyCard();
+      return;
+    }
+    try {
+      state.dailyStatus = await apiFetch("/api/daily/status");
+      renderDailyCard();
+    } catch (error) {
+      if (error.status === 401) {
+        state.dailyStatus = null;
+        renderDailyCard();
+      }
+    }
+  }
+
+  async function startDaily() {
+    if (!API_ENABLED) return;
+    const player = await ensurePlayer();
+    if (!player) return;
+    if (state.dailyStatus && state.dailyStatus.completed) {
+      openLeagueModal("daily");
+      return;
+    }
+    try {
+      const data = await apiFetch("/api/daily/start", { method: "POST", body: "{}" });
+      closeModal("playerModal");
+      startRemoteSession("daily", data);
+    } catch (error) {
+      if (error.status === 409) {
+        await refreshDailyStatus();
+        openLeagueModal("daily");
+        showToast("Ya has completado el reto de hoy");
+      } else {
+        showToast(error.message);
+      }
+    }
+  }
+
+  function updateResultApiButtons() {
+    const isSpecial = SPECIAL_MODES.indexOf(state.mode) !== -1;
+    el.submitScoreBtn.hidden = !API_ENABLED || isSpecial || state.scoreSubmitted;
+    el.createChallengeBtn.hidden = !API_ENABLED;
+    el.submitScoreBtn.disabled = state.scoreSubmitted;
+    el.submitScoreBtn.textContent = state.scoreSubmitted ? "Publicado en la liga" : "Publicar en la liga";
   }
 
   function defaultProgress() {
@@ -3282,8 +3940,8 @@
     el.reviewBtn.disabled = due === 0;
     el.reviewBtn.textContent = due === 0 ? "Repasar" : "Repasar (" + due + ")";
     el.progressBtn.setAttribute("aria-label", due > 0
-      ? "Ver mi progreso. " + due + " conceptos pendientes de repaso."
-      : "Ver mi progreso");
+      ? "Progreso. " + due + " conceptos pendientes de repaso."
+      : "Progreso");
   }
 
   function achievementCardHTML(achievement, earned) {
@@ -3387,12 +4045,363 @@
     const modal = document.getElementById(id);
     if (!modal) return;
     modal.hidden = true;
+    if (id === "playerModal" && playerResolver) {
+      const resolve = playerResolver;
+      playerResolver = null;
+      resolve(null);
+    }
     if (!document.querySelector(".modal:not([hidden])")) {
       document.body.classList.remove("modal-open");
     }
     if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
       lastFocusedElement.focus({ preventScroll: true });
     }
+  }
+
+  function setLeagueControls() {
+    el.leagueToolbar.hidden = state.league.kind === "daily";
+    document.querySelectorAll("[data-league-period]").forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.leaguePeriod === state.league.period);
+    });
+    document.querySelectorAll("[data-league-mode]").forEach((button) => {
+      button.classList.toggle("is-active", button.dataset.leagueMode === state.league.mode);
+    });
+  }
+
+  function renderLeague(data) {
+    const entries = (data && data.entries) || [];
+    if (entries.length === 0) {
+      el.leagueContent.innerHTML = (
+        '<div class="league-empty">Todavía no hay partidas en esta liga.<br>' +
+        "Juega una partida y publícala para estrenar el ranking.</div>"
+      );
+      return;
+    }
+
+    const rows = entries.map((entry) => (
+      '<div class="league-row' + (entry.is_me ? " is-me" : "") + '">' +
+        '<span class="league-rank">#' + entry.rank + '</span>' +
+        '<span class="league-name">' + escapeHTML(entry.nickname) + (entry.is_me ? " · tú" : "") + '</span>' +
+        '<span class="league-score">' + formatScore(entry.score) + ' pts</span>' +
+        '<span class="league-correct">' + entry.correct + "/" + entry.total + '</span>' +
+      '</div>'
+    )).join("");
+
+    let meNote = "";
+    if (data.me && data.me.rank > entries.length) {
+      meNote = '<p class="modal-copy">Tu puesto actual: <strong>#' + data.me.rank + '</strong> con ' +
+        formatScore(data.me.score) + ' pts.</p>';
+    }
+
+    el.leagueContent.innerHTML = '<div class="league-table">' + rows + '</div>' + meNote;
+  }
+
+  async function loadLeague() {
+    el.leagueContent.innerHTML = '<div class="league-loading">Cargando ranking…</div>';
+    try {
+      const data = state.league.kind === "daily"
+        ? await apiFetch("/api/leaderboard/daily")
+        : await apiFetch(
+          "/api/leaderboard?period=" + encodeURIComponent(state.league.period) +
+          "&mode=" + encodeURIComponent(state.league.mode)
+        );
+      renderLeague(data);
+    } catch (error) {
+      el.leagueContent.innerHTML = '<div class="league-empty">' + escapeHTML(error.message) + '</div>';
+    }
+  }
+
+  function openLeagueModal(kind) {
+    if (!API_ENABLED) return;
+    state.league.kind = kind === "daily" ? "daily" : "normal";
+    state.league.period = "week";
+    state.league.mode = PLAY_MODES.indexOf(state.mode) !== -1 ? state.mode : "sprint";
+
+    el.leagueKicker.textContent = state.league.kind === "daily" ? "Reto diario" : "Liga CUADRA";
+    el.leagueTitle.textContent = state.league.kind === "daily" ? "Ranking de hoy" : "Liga semanal";
+    setLeagueControls();
+    openModal("leagueModal");
+    loadLeague();
+  }
+
+  function renderChallengeInfo(info) {
+    currentChallenge = info;
+    el.challengeContent.innerHTML = (
+      '<p class="modal-copy"><strong>' + escapeHTML(info.creator) + '</strong> te ha retado a un ' +
+      escapeHTML(MODES[info.mode] ? MODES[info.mode].label.toLowerCase() : "reto") +
+      " de " + info.total + " preguntas.</p>" +
+      '<div class="remote-summary">' +
+        '<div class="remote-summary-head"><strong>Reto ' + escapeHTML(info.code) + '</strong>' +
+        '<span>' + info.attempts + (info.attempts === 1 ? " intento" : " intentos") + '</span></div>' +
+        (info.leaderboard && info.leaderboard.length
+          ? '<div class="remote-summary-list">' + info.leaderboard.map((entry) => (
+            '<div class="remote-summary-row"><span>#' + entry.rank + '</span><span>' +
+            escapeHTML(entry.nickname) + '</span><span>' + formatScore(entry.score) + ' pts</span></div>'
+          )).join("") + '</div>'
+          : '<p class="share-hint">Todavía no hay resultados. Puedes ser el primero.</p>') +
+      '</div>'
+    );
+  }
+
+  async function openChallengeFromUrl() {
+    if (!API_ENABLED) return;
+    const code = new URLSearchParams(window.location.search).get("reto");
+    if (!code) return;
+    try {
+      const info = await apiFetch("/api/challenges/" + encodeURIComponent(code), {}, false);
+      renderChallengeInfo(info);
+      openModal("challengeModal");
+    } catch (error) {
+      showToast(error.message);
+    }
+  }
+
+  async function acceptChallenge() {
+    if (!currentChallenge) return;
+    const player = await ensurePlayer();
+    if (!player) return;
+    el.acceptChallengeBtn.disabled = true;
+    try {
+      const data = await apiFetch(
+        "/api/challenges/" + encodeURIComponent(currentChallenge.code) + "/start",
+        { method: "POST", body: "{}" }
+      );
+      closeModal("challengeModal");
+      startRemoteSession("challenge", data, currentChallenge);
+    } catch (error) {
+      if (error.status === 409) {
+        showToast("Ya has completado este reto");
+        closeModal("challengeModal");
+        openLeagueModal("normal");
+      } else {
+        showToast(error.message);
+      }
+    } finally {
+      el.acceptChallengeBtn.disabled = false;
+    }
+  }
+
+  async function createChallenge() {
+    if (!API_ENABLED) return;
+    const player = await ensurePlayer();
+    if (!player) return;
+    const mode = PLAY_MODES.indexOf(state.mode) !== -1 ? state.mode : "sprint";
+    try {
+      const data = await apiFetch("/api/challenges", {
+        method: "POST",
+        body: JSON.stringify({ mode: mode })
+      });
+      el.inviteLink.value = data.url;
+      openModal("inviteModal");
+    } catch (error) {
+      showToast(error.message);
+    }
+  }
+
+  function copyInvite() {
+    const value = el.inviteLink.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value)
+        .then(() => showToast("Enlace copiado. Ya puedes pegarlo en Slack."))
+        .catch(() => fallbackCopy(value));
+    } else {
+      fallbackCopy(value);
+    }
+  }
+
+  async function submitScore() {
+    if (!API_ENABLED || state.scoreSubmitted) return;
+    const player = await ensurePlayer();
+    if (!player) return;
+    const mode = PLAY_MODES.indexOf(state.mode) !== -1 ? state.mode : "sprint";
+    const duration = Math.max(1000, Date.now() - state.startedAt);
+    el.submitScoreBtn.disabled = true;
+    el.submitScoreBtn.textContent = "Publicando…";
+    try {
+      const data = await apiFetch("/api/scores", {
+        method: "POST",
+        body: JSON.stringify({
+          mode: mode,
+          score: state.score,
+          correct: state.correct,
+          total: state.questions.length,
+          duration_ms: duration
+        })
+      });
+      state.scoreSubmitted = true;
+      updateResultApiButtons();
+      showToast(data.weekly_rank ? "Guardado · puesto #" + data.weekly_rank + " esta semana" : "Partida publicada en la liga");
+    } catch (error) {
+      el.submitScoreBtn.disabled = false;
+      el.submitScoreBtn.textContent = "Publicar en la liga";
+      showToast(error.message);
+    }
+  }
+
+  function startRemoteSession(type, data, challengeInfo) {
+    const config = MODES[type] || MODES.sprint;
+    state.mode = type;
+    state.remote = {
+      type: type,
+      sessionId: data.session_id,
+      code: data.code || null,
+      answers: [],
+      submitted: false,
+      submitting: false,
+      result: null,
+      challenge: challengeInfo || null
+    };
+    state.questions = data.questions.map((question) => Object.assign({}, question));
+    state.index = 0;
+    state.score = 0;
+    state.correct = 0;
+    state.wrong = 0;
+    state.skipped = 0;
+    state.streak = 0;
+    state.maxStreak = 0;
+    state.answered = false;
+    state.answers = [];
+    state.finished = false;
+    state.startedAt = Date.now();
+    state.lifelines = { fifty: true, time: true, skip: true };
+    state.scoreSubmitted = false;
+
+    el.newAchievements.hidden = true;
+    el.modeBadge.textContent = type === "daily" ? "Reto diario" : "Reto";
+    updateScore();
+    updateStreak();
+    showView("game");
+    renderQuestion();
+    playTone("start");
+  }
+
+  function handleRemoteAnswer(selectedIndex, reason) {
+    if (state.answered || !state.remote) return;
+    state.answered = true;
+    stopTimer();
+    const question = state.questions[state.index];
+    const isTimeout = reason === "timeout";
+    state.remote.answers[state.index] = isTimeout ? null : selectedIndex;
+    state.answers[state.index] = {
+      question: question,
+      selected: isTimeout ? null : selectedIndex,
+      correct: false,
+      skipped: false,
+      timedOut: isTimeout,
+      earned: 0
+    };
+
+    const buttons = Array.from(el.options.querySelectorAll(".option"));
+    buttons.forEach((button, index) => {
+      button.disabled = true;
+      if (index === selectedIndex) {
+        button.classList.add("selected");
+        button.querySelector(".option-state").textContent = "•";
+      }
+    });
+
+    el.feedback.hidden = false;
+    el.feedback.className = "feedback pending";
+    el.feedbackIcon.textContent = isTimeout ? "!" : "…";
+    el.feedbackTitle.textContent = isTimeout ? "Sin respuesta" : "Respuesta guardada";
+    el.pointsEarned.hidden = true;
+    el.feedbackCopy.textContent = "La corrección y la explicación llegarán al enviar el reto.";
+    el.explainText.textContent = "En este modo las respuestas se corrigen al final para no revelar el resultado.";
+    el.nextBtn.innerHTML = state.index === state.questions.length - 1
+      ? 'Enviar respuestas <span aria-hidden="true">→</span>'
+      : 'Siguiente <span aria-hidden="true">→</span>';
+    updateScore();
+    updateStreak();
+    updateLifelines();
+    el.nextBtn.focus({ preventScroll: true });
+  }
+
+  async function submitRemoteSession() {
+    if (!state.remote || state.remote.submitting || state.remote.submitted) return;
+    const remote = state.remote;
+    remote.submitting = true;
+    el.nextBtn.disabled = true;
+    el.nextBtn.textContent = "Enviando…";
+
+    const endpoint = remote.type === "daily"
+      ? "/api/daily/submit"
+      : "/api/challenges/" + encodeURIComponent(remote.code) + "/submit";
+    const answers = state.questions.map((question, index) =>
+      Object.prototype.hasOwnProperty.call(remote.answers, index) ? remote.answers[index] : null
+    );
+    const duration = Math.max(1000, Date.now() - state.startedAt);
+
+    try {
+      const data = await apiFetch(endpoint, {
+        method: "POST",
+        body: JSON.stringify({
+          session_id: remote.sessionId,
+          answers: answers,
+          duration_ms: duration
+        })
+      });
+
+      remote.submitted = true;
+      remote.submitting = false;
+      remote.result = data;
+      for (let index = 0; index < state.questions.length; index += 1) {
+        const question = state.questions[index];
+        const review = data.review[index];
+        question.answer = review.answer;
+        question.explain = review.explanation;
+        const answer = state.answers[index] || {
+          question: question,
+          selected: null,
+          correct: false,
+          skipped: false,
+          timedOut: true,
+          earned: 0
+        };
+        answer.correct = review.correct;
+        answer.selected = review.selected;
+        answer.timedOut = review.selected === null;
+        state.answers[index] = answer;
+      }
+      state.correct = data.correct;
+      state.wrong = data.total - data.correct;
+      state.skipped = 0;
+      state.maxStreak = data.max_streak;
+      state.score = data.score;
+      finishGame();
+    } catch (error) {
+      remote.submitting = false;
+      el.nextBtn.disabled = false;
+      el.nextBtn.textContent = "Reintentar envío";
+      el.feedbackCopy.textContent = error.message + " Puedes reintentar el envío.";
+      showToast(error.message);
+    }
+  }
+
+  function renderRemoteSummary() {
+    if (!state.remote || !state.remote.result) {
+      el.remoteSummary.hidden = true;
+      return;
+    }
+    const result = state.remote.result;
+    const isDaily = state.remote.type === "daily";
+    const title = isDaily ? "Reto diario" : "Reto de " + (state.remote.challenge ? state.remote.challenge.creator : "un compañero");
+    const rankText = result.rank
+      ? "Puesto #" + result.rank + " de " + (result.attempts || "?")
+      : "";
+    const rows = (result.leaderboard || []).slice(0, 3).map((entry) => (
+      '<div class="remote-summary-row' + (entry.is_me ? " is-me" : "") + '">' +
+        '<span>#' + entry.rank + '</span>' +
+        '<span>' + escapeHTML(entry.nickname) + (entry.is_me ? " · tú" : "") + '</span>' +
+        '<span>' + formatScore(entry.score) + ' pts</span>' +
+      '</div>'
+    )).join("");
+
+    el.remoteSummary.hidden = false;
+    el.remoteSummary.innerHTML = (
+      '<div class="remote-summary-head"><strong>' + escapeHTML(title) + '</strong><span>' +
+      escapeHTML(rankText) + '</span></div>' +
+      (rows ? '<div class="remote-summary-list">' + rows + '</div>' : "")
+    );
   }
 
   function showToast(message) {
@@ -3469,7 +4478,7 @@
   function renderSound() {
     el.soundBtn.classList.toggle("is-muted", !state.soundOn);
     el.soundBtn.setAttribute("aria-pressed", String(state.soundOn));
-    el.soundBtn.setAttribute("aria-label", state.soundOn ? "Desactivar sonido" : "Activar sonido");
+    el.soundBtn.setAttribute("aria-label", state.soundOn ? "Sonido: desactivar" : "Silencio: activar sonido");
     el.soundLabel.textContent = state.soundOn ? "Sonido" : "Silencio";
   }
 
@@ -3494,12 +4503,13 @@
     el.gameView.hidden = name !== "game";
     el.resultView.hidden = name !== "result";
     el.progressBtn.hidden = name === "game";
+    el.leagueBtn.hidden = !API_ENABLED || name === "game";
     window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
   }
 
   function startGame(mode) {
     const config = MODES[mode];
-    if (!config) return false;
+    if (!config || SPECIAL_MODES.indexOf(mode) !== -1 && mode !== "repaso") return false;
 
     let questions = [];
     if (mode === "repaso") {
@@ -3518,6 +4528,7 @@
     stopTimer();
     hideConfetti();
     state.mode = mode;
+    state.remote = null;
     state.questions = questions.map(prepareQuestion);
     state.index = 0;
     state.score = 0;
@@ -3529,10 +4540,13 @@
     state.answered = false;
     state.answers = [];
     state.finished = false;
+    state.scoreSubmitted = false;
     state.startedAt = Date.now();
     state.lifelines = { fifty: false, time: false, skip: false };
+    if (PLAY_MODES.indexOf(mode) !== -1) state.lastPlayMode = mode;
 
     el.newAchievements.hidden = true;
+    el.remoteSummary.hidden = true;
     el.modeBadge.textContent = config.label;
     updateScore();
     updateStreak();
@@ -3562,8 +4576,9 @@
       return;
     }
 
-    const config = MODES[state.mode];
+    const config = MODES[state.mode] || MODES.sprint;
     const category = CATEGORIES[question.cat];
+    const isRemote = Boolean(state.remote && !state.remote.submitted);
 
     state.answered = false;
     state.timerDuration = config.seconds;
@@ -3577,6 +4592,8 @@
     el.pointsEarned.hidden = true;
     el.feedbackCopy.textContent = "";
     el.explainText.textContent = "";
+    el.nextBtn.disabled = false;
+    el.lifelines.hidden = isRemote;
 
     el.counter.textContent = (state.index + 1) + " / " + state.questions.length;
     el.progressFill.style.width = ((state.index / state.questions.length) * 100) + "%";
@@ -3646,6 +4663,10 @@
   }
 
   function updateScore() {
+    if (state.remote && !state.remote.submitted) {
+      el.scoreValue.textContent = "—";
+      return;
+    }
     el.scoreValue.textContent = formatScore(state.score);
   }
 
@@ -3684,6 +4705,10 @@
 
   function selectAnswer(selectedIndex, reason) {
     if (state.answered) return;
+    if (state.remote && !state.remote.submitted) {
+      handleRemoteAnswer(selectedIndex, reason);
+      return;
+    }
     state.answered = true;
     stopTimer();
 
@@ -3801,7 +4826,11 @@
   function nextQuestion() {
     if (!state.answered || state.finished) return;
     if (state.index >= state.questions.length - 1) {
-      finishGame();
+      if (state.remote && !state.remote.submitted) {
+        submitRemoteSession();
+      } else {
+        finishGame();
+      }
       return;
     }
     state.index += 1;
@@ -3885,6 +4914,8 @@
     state.finished = true;
 
     const isReview = state.mode === "repaso";
+    const isRemote = Boolean(state.remote && state.remote.submitted);
+    const isSpecial = isReview || isRemote;
     const total = state.questions.length;
     const percentage = total > 0 ? Math.round((state.correct / total) * 100) : 0;
     const rank = rankFor(percentage);
@@ -3904,7 +4935,7 @@
     el.resultMsg.textContent = rank.message;
 
     let isRecord = false;
-    if (!isReview) {
+    if (!isSpecial) {
       const previousBest = getBest(state.mode);
       isRecord = state.score > previousBest;
       if (isRecord) setBest(state.mode, state.score);
@@ -3931,12 +4962,20 @@
       usedAnyLifeline: Object.values(state.lifelines).some(Boolean)
     });
 
-    el.replayBtn.textContent = isReview ? "Repasar otra vez" : "Jugar otra vez";
+    el.replayBtn.textContent = isReview
+      ? "Repasar otra vez"
+      : (isRemote ? "Volver al inicio" : "Jugar otra vez");
     renderReview();
+    renderRemoteSummary();
     renderNewAchievements(unlocked);
+    updateResultApiButtons();
     updateProgressUI();
-    if (!isReview) selectMode(state.mode);
+    if (!isSpecial) selectMode(state.mode);
     showView("result");
+
+    if (isRemote && state.remote.type === "daily") {
+      refreshDailyStatus();
+    }
 
     if (percentage >= 70 && !REDUCED_MOTION) {
       launchConfetti();
@@ -4231,11 +5270,18 @@
     state.finished = true;
     state.answered = false;
     state.questions = [];
-    const fallbackMode = state.mode === "repaso" ? "sprint" : state.mode;
+    state.remote = null;
+    state.scoreSubmitted = false;
+    el.remoteSummary.hidden = true;
+    const fallbackMode = SPECIAL_MODES.indexOf(state.mode) !== -1
+      ? state.lastPlayMode
+      : state.mode;
     state.mode = fallbackMode;
     showView("start");
     selectMode(fallbackMode);
     updateProgressUI();
+    updateApiUi();
+    if (API_ENABLED) refreshDailyStatus();
   }
 
   function launchConfetti() {
@@ -4337,6 +5383,7 @@
     el.skipBtn.addEventListener("click", useSkip);
     el.replayBtn.addEventListener("click", () => {
       if (state.mode === "repaso") startReview();
+      else if (SPECIAL_MODES.indexOf(state.mode) !== -1) exitToStart();
       else startGame(state.mode);
     });
     el.changeModeBtn.addEventListener("click", exitToStart);
@@ -4345,6 +5392,30 @@
     el.reviewBtn.addEventListener("click", startReview);
     el.shareBtn.addEventListener("click", shareResult);
     el.copyResultBtn.addEventListener("click", copyShareText);
+    el.leagueBtn.addEventListener("click", () => openLeagueModal("normal"));
+    el.dailyCard.addEventListener("click", startDaily);
+    el.submitScoreBtn.addEventListener("click", submitScore);
+    el.createChallengeBtn.addEventListener("click", createChallenge);
+    el.createChallengeBtnModal.addEventListener("click", createChallenge);
+    el.acceptChallengeBtn.addEventListener("click", acceptChallenge);
+    el.copyInviteBtn.addEventListener("click", copyInvite);
+    el.playerForm.addEventListener("submit", handlePlayerSubmit);
+
+    el.leaguePeriods.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-league-period]");
+      if (!button) return;
+      state.league.period = button.dataset.leaguePeriod;
+      setLeagueControls();
+      loadLeague();
+    });
+
+    el.leagueModes.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-league-mode]");
+      if (!button) return;
+      state.league.mode = button.dataset.leagueMode;
+      setLeagueControls();
+      loadLeague();
+    });
 
     document.addEventListener("click", (event) => {
       const closer = event.target.closest("[data-close-modal]");
@@ -4388,10 +5459,19 @@
   }
 
   state.soundOn = storageGet("cuadra-sound", "on") !== "off";
+  state.player = loadPlayer();
   bindEvents();
   renderSound();
   selectMode("sprint");
   updateProgressUI();
+  updateApiUi();
+  if (API_ENABLED) {
+    refreshDailyStatus();
+    openChallengeFromUrl();
+    if (new URLSearchParams(window.location.search).get("daily") === "1") {
+      window.setTimeout(startDaily, 350);
+    }
+  }
 })();
 </script>
 

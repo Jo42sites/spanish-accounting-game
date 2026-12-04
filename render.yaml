@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: cuadra-api
+    runtime: python
+    plan: starter
+    rootDir: server
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: cuadra-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/cuadra.db
+      - key: FRONTEND_ORIGINS
+        value: https://jo42sites.github.io
+      - key: PUBLIC_GAME_URL
+        value: https://jo42sites.github.io/spanish-accounting-game/
+      - key: APP_TIMEZONE
+        value: Europe/Madrid
+      - key: SLACK_WEBHOOK_URL
+        sync: false
+      - key: SLACK_ADMIN_TOKEN
+        generateValue: true

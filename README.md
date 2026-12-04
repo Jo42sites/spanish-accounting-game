@@ -1,17 +1,14 @@
 # CUADRA — Juego de contabilidad española
 
-Juego interactivo de preguntas para repasar contabilidad española (PGC 2007):
-asientos, IVA, amortizaciones, cierre y análisis financiero.
+Juego interactivo para repasar contabilidad española (PGC 2007): asientos, IVA,
+amortizaciones, cierre y análisis financiero.
 
 ## Jugar
 
-Abre la página publicada:
-
 **https://jo42sites.github.io/spanish-accounting-game/**
 
-El juego es un único archivo HTML, sin backend, dependencias externas ni datos
-enviados a ningún servidor. Solo guarda la puntuación récord en `localStorage`
-del navegador.
+El juego funciona sin backend. Si la API no está configurada, todas las
+funciones sociales quedan ocultas y la partida sigue siendo local.
 
 ## Contenido
 
@@ -25,7 +22,141 @@ del navegador.
 - Tarjeta de resultado descargable para compartir en Slack o por mensaje.
 - Resumen final con revisión de fallos.
 
-## Desarrollo
+Con la API configurada se añaden:
 
-Edita `index.html` y abre el archivo directamente en un navegador. No requiere
-instalación ni build.
+- Liga semanal e histórica por modo.
+- Reto diario con el mismo cuestionario para todo el equipo.
+- Enlaces de retos asíncronos entre compañeros.
+- Publicación de resultados en la liga.
+- Aviso diario del reto en Slack.
+
+## Arranque local
+
+Frontend:
+
+```bash
+python3 -m http.server 5500
+```
+
+Abre `http://127.0.0.1:5500/`.
+
+Backend:
+
+```bash
+cd server
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+DATABASE_PATH=./data/cuadra.db .venv/bin/uvicorn app:app --reload
+```
+
+Comprueba `http://127.0.0.1:8000/api/health`.
+
+Para probar las funciones sociales en local, edita el meta del frontend:
+
+```html
+<meta name="cuadra-api" content="http://127.0.0.1:8000">
+```
+
+El backend permite por defecto los orígenes `localhost:5500` y
+`127.0.0.1:5500`.
+
+## Despliegue del backend
+
+El repositorio incluye un Blueprint de Render en `render.yaml`.
+
+1. Crea un **Blueprint** en Render desde este repositorio.
+2. Revisa el plan y el disco persistente. SQLite necesita el disco `/var/data`.
+3. Configura las variables:
+   - `SLACK_WEBHOOK_URL`: webhook de Slack. No la pongas en el frontend.
+   - `SLACK_ADMIN_TOKEN`: se genera automáticamente en el Blueprint.
+   - `FRONTEND_ORIGINS`: `https://jo42sites.github.io`.
+4. Copia la URL HTTPS del servicio, por ejemplo
+   `https://cuadra-api.onrender.com`.
+5. En `index.html`, cambia:
+
+```html
+<meta name="cuadra-api" content="https://cuadra-api.onrender.com">
+```
+
+6. Publica el cambio en GitHub Pages.
+
+Si usas otro proveedor, sirve `server/` con Python 3.9+ y define al menos:
+
+```text
+DATABASE_PATH
+FRONTEND_ORIGINS
+PUBLIC_GAME_URL
+APP_TIMEZONE=Europe/Madrid
+SLACK_WEBHOOK_URL
+SLACK_ADMIN_TOKEN
+```
+
+La API usa HTTPS, CORS restringido, tokens anónimos y SQLite con WAL.
+
+## Reto diario y Slack
+
+El reto diario se genera en el servidor a las 00:00 de `Europe/Madrid` y es el
+mismo para todos. Cada jugador tiene un intento.
+
+Para publicar el reto en Slack, programa `server/slack_daily.py` una vez al día
+(lunes a viernes):
+
+```bash
+cd server
+python slack_daily.py
+```
+
+Puedes usar un **Render Cron Job** con:
+
+```text
+Schedule: 0 8 * * 1-5
+Command:  python slack_daily.py
+```
+
+Alternativamente, llama al endpoint administrativo:
+
+```bash
+curl -X POST https://cuadra-api.onrender.com/api/slack/daily \
+  -H "X-Admin-Token: $SLACK_ADMIN_TOKEN"
+```
+
+El mensaje enlaza a `PUBLIC_GAME_URL/?daily=1`, que arranca el reto diario
+después de elegir nombre.
+
+## Tests
+
+```bash
+cd server
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pytest -q tests/test_api.py
+```
+
+## API principal
+
+| Método | Ruta | Uso |
+| --- | --- | --- |
+| `POST` | `/api/players` | Crear jugador anónimo |
+| `POST` | `/api/scores` | Publicar resultado local |
+| `GET` | `/api/leaderboard` | Liga semanal/histórica por modo |
+| `GET` | `/api/daily/status` | Estado del reto diario |
+| `POST` | `/api/daily/start` | Iniciar reto diario |
+| `POST` | `/api/daily/submit` | Corregir reto diario en servidor |
+| `POST` | `/api/challenges` | Crear enlace de reto |
+| `GET` | `/api/challenges/{code}` | Ver reto y ranking |
+| `POST` | `/api/challenges/{code}/start` | Empezar reto |
+| `POST` | `/api/challenges/{code}/submit` | Corregir reto |
+| `POST` | `/api/slack/daily` | Publicar reto en Slack |
+| `GET` | `/api/health` | Salud del servicio |
+
+## Seguridad y límites
+
+- No hay datos sensibles ni información médica: solo apodo, puntuaciones y
+  resultados de preguntas.
+- Los retos diarios y los retos entre compañeros se corrigen en el servidor.
+- Las puntuaciones de las partidas locales se publican desde el cliente y
+  podrían manipularse. Para una competición con premios, añade validación
+  server-side de esas partidas o limita la liga a los retos diarios.
+- El token de jugador se guarda en `localStorage`; no es una cuenta segura.
+- Añade rate limiting y moderación de apodos antes de abrir la liga a un
+  público grande.
+- No expongas `SLACK_WEBHOOK_URL` ni `SLACK_ADMIN_TOKEN` en el frontend.
