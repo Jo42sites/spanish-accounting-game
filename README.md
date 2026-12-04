@@ -15,9 +15,14 @@ del navegador.
 
 ## Contenido
 
-- 40 preguntas explicadas.
+- 40 preguntas fijas explicadas más variantes numéricas generadas en cada partida.
+- Respuestas y opciones barajadas para evitar memorizar posiciones.
 - 3 modos: Sprint (10), Examen (15) y Experto (20).
 - Temporizador, rachas, comodines 50:50, +10 s y saltar.
+- Progreso local por área, con porcentaje de acierto y preguntas pendientes.
+- Repaso espaciado: los fallos vuelven a aparecer en “Repaso de hoy”.
+- 10 logros desbloqueables.
+- Tarjeta de resultado descargable para compartir en Slack o por mensaje.
 - Resumen final con revisión de fallos.
 
 ## Desarrollo
