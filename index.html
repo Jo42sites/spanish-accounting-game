@@ -4271,7 +4271,11 @@
 
   function dueCount() {
     const now = Date.now();
-    return Object.values(progress.questions).filter((stat) => stat && Number(stat.due) <= now).length;
+    return Object.keys(progress.questions).filter((key) =>
+      progress.questions[key] &&
+      Number(progress.questions[key].due) <= now &&
+      (!isEnglish() || key.indexOf("q") === 0)
+    ).length;
   }
 
   function recordAnswer(question, isCorrect) {
