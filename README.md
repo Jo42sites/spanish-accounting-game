@@ -10,12 +10,16 @@ amortizaciones, cierre y análisis financiero.
 El juego funciona sin backend. Si la API no está configurada, todas las
 funciones sociales quedan ocultas y la partida sigue siendo local.
 
+La versión modular está en `index.html`, `styles.css` y `app.js`.
+
 ## Contenido
 
-- 40 preguntas fijas explicadas más variantes numéricas generadas en cada partida.
+- 60 preguntas fijas explicadas, incluidas 20 situaciones prácticas de ecuación contable.
 - Interfaz y preguntas en español o inglés con el selector ES/EN.
 - Respuestas y opciones barajadas para evitar memorizar posiciones.
 - 3 modos: Sprint (10), Examen (15) y Experto (20).
+- Pregunta final tipo jefe con puntos dobles.
+- XP, niveles de jugador y progreso persistente.
 - Temporizador, rachas, comodines 50:50, +10 s y saltar.
 - Progreso local por área, con porcentaje de acierto y preguntas pendientes.
 - Repaso espaciado: los fallos vuelven a aparecer en “Repaso de hoy”.
