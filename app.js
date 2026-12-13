@@ -1710,7 +1710,7 @@
       const data = await apiFetch(editing ? "/api/players/me" : "/api/players", {
         method: editing ? "PATCH" : "POST",
         body: JSON.stringify({ nickname: nickname })
-      }, !editing);
+      }, editing);
       let player;
       if (editing) {
         player = Object.assign({}, state.player, { nickname: data.player.nickname });
