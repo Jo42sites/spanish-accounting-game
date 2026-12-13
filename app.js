@@ -50,12 +50,9 @@
     "ledger.credit": "CREDIT",
     "panel.kicker": "Set up your game",
     "panel.ready": "Ready",
-    "mode.sprint.desc": "10 questions · 25 s",
     "mode.exam.name": "Exam",
-    "mode.exam.desc": "15 questions · 30 s",
     "mode.exam.mult": "×1.25",
     "mode.expert.name": "Expert",
-    "mode.expert.desc": "20 questions · 15 s",
     "mode.expert.mult": "×1.5",
     "panel.note": "Each game shuffles questions, figures and options. Lifelines are used up once spent.",
     "review.kicker": "Review",
@@ -1782,19 +1779,22 @@
   function renderDailyCard() {
     if (!API_ENABLED) return;
     if (!state.player) {
+      el.dailyTitle.hidden = false;
       el.dailyTitle.textContent = t("Elige tu nombre", "Choose your name");
       el.dailyCta.textContent = t("Entrar", "Join");
       return;
     }
     const status = state.dailyStatus;
     if (status && status.completed) {
+      el.dailyTitle.hidden = false;
       el.dailyTitle.textContent = t(
-        "Mejor: " + status.score + " pts · " + status.attempts + (status.attempts === 1 ? " intento" : " intentos"),
-        "Best: " + status.score + " pts · " + status.attempts + (status.attempts === 1 ? " try" : " tries")
+        "Mejor: " + status.score + " pts",
+        "Best: " + status.score + " pts"
       );
       el.dailyCta.textContent = t("Jugar otra vez", "Play again");
     } else {
-      el.dailyTitle.textContent = t("10 preguntas · intentos ilimitados", "10 questions · unlimited tries");
+      el.dailyTitle.hidden = true;
+      el.dailyTitle.textContent = "";
       el.dailyCta.textContent = t("Jugar", "Play");
     }
   }

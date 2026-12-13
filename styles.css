@@ -477,14 +477,6 @@
     letter-spacing: -.01em;
   }
 
-  .mode-desc {
-    display: block;
-    margin-top: 4px;
-    color: var(--muted);
-    font-size: 10px;
-    line-height: 1.4;
-  }
-
   .mode-mult {
     padding: 3px 6px;
     border-radius: 6px;
@@ -2522,7 +2514,6 @@
     .mode-option { padding: 9px 11px; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
     .mode-icon { width: 28px; height: 28px; font-size: 13px; }
     .mode-name { font-size: 13px; }
-    .mode-desc { margin-top: 2px; font-size: 9px; }
 
     .today-card { margin-top: 6px; padding: 7px; border-radius: 11px; gap: 2px; }
     .today-head { padding: 0 3px; font-size: 7px; }
