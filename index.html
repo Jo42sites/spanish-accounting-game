@@ -6,7 +6,7 @@
 <meta name="description" content="Juego de preguntas para poner a prueba tus conocimientos de contabilidad española: PGC, asientos, IVA, amortizaciones y análisis financiero.">
 <meta name="cuadra-api" content="https://cuadra-api-108s.onrender.com">
 <title>CUADRA — Juego de contabilidad española</title>
-<link rel="stylesheet" href="styles.css?v=20261213c">
+<link rel="stylesheet" href="styles.css?v=20261213d">
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true" hidden=""></canvas>
@@ -80,25 +80,17 @@
           </button>
         </div>
 
-        <div class="today-card is-empty" id="reviewCallout">
+        <div class="today-card" id="todayCard" hidden>
           <div class="today-head">
             <span data-i18n="today.kicker">Hoy</span>
           </div>
-          <button class="today-row today-daily" id="dailyCard" type="button" hidden>
+          <button class="today-row today-daily" id="dailyCard" type="button">
             <span class="today-icon" aria-hidden="true">★</span>
             <span class="today-body">
               <strong data-i18n="daily.kicker">Reto diario</strong>
               <span id="dailyTitle">Cargando…</span>
             </span>
             <span class="today-cta" id="dailyCta">Jugar</span>
-          </button>
-          <button class="today-row today-review" id="reviewBtn" type="button" disabled>
-            <span class="today-icon" aria-hidden="true">↻</span>
-            <span class="today-body">
-              <strong data-i18n="review.kicker">Repaso</strong>
-              <span id="reviewCalloutTitle">Todo al día</span>
-            </span>
-            <span class="today-cta" id="reviewCta">Repasar</span>
           </button>
         </div>
 
@@ -241,16 +233,6 @@
         <div class="achievement-grid" id="newAchievementsGrid"></div>
       </div>
 
-      <div class="review-section">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow" data-i18n="result.reviewEyebrow">Para repasar</p>
-            <h3 data-i18n="result.reviewTitle">Preguntas falladas</h3>
-          </div>
-          <span class="review-count" id="reviewCount"></span>
-        </div>
-        <div class="review-list" id="reviewList"></div>
-      </div>
     </div>
   </section>
 </main>
@@ -380,7 +362,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261213c"></script>
+<script src="app.js?v=20261213d"></script>
 
 
 </body></html>

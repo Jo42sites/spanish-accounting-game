@@ -19,14 +19,13 @@ La versión modular está en `index.html`, `styles.css` y `app.js`.
 - Respuestas y opciones barajadas para evitar memorizar posiciones.
 - 3 modos: Sprint (10), Examen (15) y Experto (20).
 - Pregunta final tipo jefe con puntos dobles.
-- Tarjeta “Hoy” que reúne el reto diario y el repaso personal.
+- Reto diario con acceso al banco completo de 60 preguntas.
 - XP, niveles de jugador y progreso persistente.
 - Temporizador, rachas, comodines 50:50, +10 s y saltar.
-- Progreso local por área, con porcentaje de acierto y preguntas pendientes.
-- Repaso espaciado: los fallos vuelven a aparecer en “Repaso de hoy”.
+- Progreso local por área y porcentaje de acierto.
 - 10 logros desbloqueables.
 - Tarjeta de resultado descargable para compartir en Slack o por mensaje.
-- Resumen final con revisión de fallos.
+- Pantalla de resultado compacta en una sola vista.
 
 Con la API configurada se añaden:
 

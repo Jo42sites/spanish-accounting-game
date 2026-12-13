@@ -1,14 +1,19 @@
+import json
 import random
+from pathlib import Path
 
 
-CATEGORY_ORDER = ["marco", "asientos", "iva", "cierre", "analisis"]
+CATEGORY_ORDER = ["marco", "asientos", "iva", "cierre", "analisis", "practica"]
 CATEGORY_LABELS = {
     "marco": "Marco PGC",
     "asientos": "Partida doble",
     "iva": "IVA y fiscalidad",
     "cierre": "Cierre y amortización",
     "analisis": "Análisis financiero",
+    "practica": "Casos prácticos",
 }
+BANK_PATH = Path(__file__).with_name("questions.json")
+BANK = json.loads(BANK_PATH.read_text(encoding="utf-8"))
 DIFFICULTIES = ["Fácil", "Media", "Alta"]
 GROUP_LABELS = {
     1: "Financiación básica",
@@ -536,10 +541,29 @@ ENGLISH_BANK = {
 
 def generate_questions(seed, count=10, lang="es"):
     rng = random.Random(seed)
-    if lang == "en":
-        buckets = {category: list(questions) for category, questions in ENGLISH_BANK.items()}
-    else:
-        buckets = {category: list(functions) for category, functions in GENERATORS.items()}
+    buckets = {category: [] for category in CATEGORY_ORDER}
+
+    for source in BANK:
+        if lang == "en":
+            translated = source.get("en") or {}
+            question = {
+                "cat": source["cat"],
+                "diff": source["diff"],
+                "q": translated.get("q", source["q"]),
+                "options": translated.get("options", source["options"]),
+                "answer": source["answer"],
+                "explain": translated.get("explain", source["explain"]),
+            }
+        else:
+            question = {
+                "cat": source["cat"],
+                "diff": source["diff"],
+                "q": source["q"],
+                "options": source["options"],
+                "answer": source["answer"],
+                "explain": source["explain"],
+            }
+        buckets[question["cat"]].append(question)
 
     for bucket in buckets.values():
         rng.shuffle(bucket)
@@ -551,12 +575,7 @@ def generate_questions(seed, count=10, lang="es"):
             if len(selected) >= count:
                 break
             if buckets[category]:
-                item = buckets[category].pop()
-                if lang == "en":
-                    item = dict(item, cat=category)
-                else:
-                    item = item(rng)
-                selected.append(item)
+                selected.append(buckets[category].pop())
                 added = True
         if not added:
             break

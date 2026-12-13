@@ -1439,15 +1439,12 @@
     levelXp: document.getElementById("levelXp"),
     langBtn: document.getElementById("langBtn"),
     leagueBtn: document.getElementById("leagueBtn"),
+    todayCard: document.getElementById("todayCard"),
     dailyCard: document.getElementById("dailyCard"),
     dailyTitle: document.getElementById("dailyTitle"),
     dailyCta: document.getElementById("dailyCta"),
     progressBtn: document.getElementById("progressBtn"),
     progressBadge: document.getElementById("progressBadge"),
-    reviewCallout: document.getElementById("reviewCallout"),
-    reviewCalloutTitle: document.getElementById("reviewCalloutTitle"),
-    reviewBtn: document.getElementById("reviewBtn"),
-    reviewCta: document.getElementById("reviewCta"),
     lifelines: document.querySelector(".lifelines"),
     soundBtn: document.getElementById("soundBtn"),
     soundLabel: document.getElementById("soundLabel"),
@@ -1722,6 +1719,7 @@
 
   function updateApiUi() {
     el.leagueBtn.hidden = !API_ENABLED;
+    el.todayCard.hidden = !API_ENABLED;
     el.dailyCard.hidden = !API_ENABLED;
     if (!API_ENABLED) {
       el.submitScoreBtn.hidden = true;
@@ -2144,21 +2142,8 @@
   }
 
   function updateProgressUI() {
-    const due = dueCount();
-    el.progressBadge.hidden = due === 0;
-    el.progressBadge.textContent = due > 9 ? "9+" : String(due);
-
-    el.reviewCallout.classList.toggle("is-empty", due === 0);
-    el.reviewCalloutTitle.textContent = due === 0
-      ? t("Nada pendiente", "Nothing due")
-      : isEnglish()
-        ? due + (due === 1 ? " due" : " due")
-        : due + (due === 1 ? " pendiente" : " pendientes");
-    el.reviewBtn.disabled = due === 0;
-    el.reviewCta.textContent = due === 0 ? "" : t("Repasar", "Review");
-    el.progressBtn.setAttribute("aria-label", due > 0
-      ? t("Progreso. " + due + " conceptos pendientes de repaso.", "Progress. " + due + " concepts due for review.")
-      : t("Progreso", "Progress"));
+    el.progressBadge.hidden = true;
+    el.progressBtn.setAttribute("aria-label", t("Progreso", "Progress"));
     renderLevel();
   }
 
@@ -2209,7 +2194,7 @@
 
   function renderProgressModal() {
     const accuracy = overallAccuracy();
-    const due = dueCount();
+    const level = levelInfo(progress.xp || 0);
     const earnedAchievements = ACHIEVEMENTS.filter((achievement) => progress.achievements[achievement.id]);
 
     const masteryRows = Object.keys(CATEGORIES).map((key) => {
@@ -2236,14 +2221,12 @@
         '<div class="progress-stat"><strong>' + formatScore(progress.totalAnswered) + '</strong><span>' + t("Respuestas", "Answers") + '</span></div>' +
         '<div class="progress-stat"><strong>' + accuracy + '%</strong><span>' + t("Acierto global", "Overall accuracy") + '</span></div>' +
         '<div class="progress-stat"><strong>' + progress.maxStreak + '</strong><span>' + t("Mejor racha", "Best streak") + '</span></div>' +
-        '<div class="progress-stat"><strong>' + due + '</strong><span>' + t("Repaso pendiente", "Due for review") + '</span></div>' +
+        '<div class="progress-stat"><strong>' + level.level + '</strong><span>' + t("Nivel", "Level") + '</span></div>' +
       '</div>' +
       '<div class="mastery-heading"><strong>' + t("Cuadre por área", "Accuracy by area") + '</strong><span>' +
         earnedAchievements.length + t(" de ", " of ") + ACHIEVEMENTS.length + t(" logros", " achievements") + '</span></div>' +
       '<div class="mastery-list">' + masteryRows + '</div>' +
       '<div class="progress-actions">' +
-        '<button class="btn-primary" id="modalReviewBtn" type="button"' + (due === 0 ? " disabled" : "") + '>' +
-          t("Repasar hoy", "Review today") + (due > 0 ? " (" + due + ")" : "") + '</button>' +
         '<button class="btn-secondary" type="button" data-close-modal="progressModal">' + t("Cerrar", "Close") + '</button>' +
       '</div>' +
       '<div class="mastery-heading"><strong>' + t("Logros", "Achievements") + '</strong><span>' +
@@ -2251,8 +2234,6 @@
       '<div class="achievement-grid">' + achievementCards + '</div>'
     );
 
-    const reviewButton = el.progressContent.querySelector("#modalReviewBtn");
-    if (reviewButton) reviewButton.addEventListener("click", startReview);
   }
 
   function openModal(id) {
@@ -3260,7 +3241,6 @@
     el.replayBtn.textContent = isReview
       ? t("Repasar otra vez", "Review again")
       : (isRemote ? t("Volver al inicio", "Back to start") : t("Jugar otra vez", "Play again"));
-    renderReview();
     renderRemoteSummary();
     renderNewAchievements(unlocked);
     updateResultApiButtons();
@@ -3692,7 +3672,6 @@
     el.changeModeBtn.addEventListener("click", exitToStart);
     el.progressBtn.addEventListener("click", openProgressModal);
     el.resultProgressBtn.addEventListener("click", openProgressModal);
-    el.reviewBtn.addEventListener("click", startReview);
     el.shareBtn.addEventListener("click", shareResult);
     el.copyResultBtn.addEventListener("click", copyShareText);
     el.langBtn.addEventListener("click", () => setLanguage(isEnglish() ? "es" : "en"));

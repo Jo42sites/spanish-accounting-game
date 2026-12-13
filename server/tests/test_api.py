@@ -15,7 +15,7 @@ os.environ["SLACK_ADMIN_TOKEN"] = "test-admin"
 os.environ["SLACK_WEBHOOK_URL"] = ""
 
 from app import app  # noqa: E402
-from questions import GENERATORS, generate_questions  # noqa: E402
+from questions import CATEGORY_ORDER, GENERATORS, generate_questions  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -184,5 +184,5 @@ def test_generated_questions_have_four_unique_options():
 def test_balanced_generation(count):
     questions = generate_questions("test-" + str(count), count)
     assert len(questions) == count
-    for category in GENERATORS:
-        assert sum(1 for question in questions if question["cat"] == category) == count // 5
+    counts = [sum(1 for question in questions if question["cat"] == category) for category in CATEGORY_ORDER]
+    assert max(counts) - min(counts) <= 1

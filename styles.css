@@ -2524,6 +2524,26 @@
     .quiz-card.is-answered .lifelines { display: none; }
     .quiz-card.is-answered .feedback { margin-top: 14px; }
     .quiz-card.is-answered #questionText { margin-bottom: 10px; }
+
+    #resultView {
+      display: flex;
+      height: calc(100vh - 64px);
+      padding: 8px 0 12px;
+    }
+    .result-card {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 24px 30px;
+    }
+    .result-top { gap: 28px; }
+    .result-rank { font-size: clamp(30px, 3.6vw, 42px); }
+    .result-stats { margin-top: 16px; padding-top: 16px; }
+    .result-actions { margin-top: 16px; }
+    .achievements-unlocked { margin-top: 14px; padding-top: 12px; }
+    .achievement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .achievement { padding: 8px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
