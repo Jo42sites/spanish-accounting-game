@@ -36,7 +36,7 @@
     "nav.progress": "Progress",
     "hero.eyebrow": "PGC 2007 · Interactive review",
     "hero.title": "Your accounting judgment, <em>put to the test.</em>",
-    "hero.copy": "Journal entries, VAT, depreciation and financial analysis. Choose your pace, build streaks and learn from every explanation. No notes: just you, debits and credits.",
+    "hero.copy": "Journal entries, VAT, depreciation and analysis. Choose your pace and learn from every explanation.",
     "meta.questions": "questions",
     "meta.areas": "areas",
     "meta.modes": "modes",

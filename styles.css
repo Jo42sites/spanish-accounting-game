@@ -2290,6 +2290,83 @@
     .modal-actions .btn-secondary { flex: 1 1 150px; }
   }
 
+  @media (min-width: 861px) {
+    .topbar { min-height: 64px; }
+    .brand-mark { width: 40px; height: 40px; }
+    .brand-name { font-size: 17px; }
+    .brand-sub { font-size: 8px; letter-spacing: .15em; }
+    .icon-btn { padding: 8px 11px; }
+
+    #startView {
+      display: flex;
+      height: calc(100vh - 64px);
+      align-items: center;
+    }
+
+    .start-grid {
+      width: 100%;
+      padding: 8px 0 16px;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin-bottom: 14px;
+      font-size: clamp(52px, 5.8vw, 68px);
+      line-height: .93;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hero-meta {
+      max-width: 560px;
+      margin-bottom: 0;
+      padding: 12px 0;
+    }
+
+    .hero-meta > div { padding: 0 20px; }
+    .hero-meta strong { font-size: 18px; }
+    .hero-meta span { font-size: 8px; }
+
+    .play-panel {
+      position: static;
+      padding: 16px;
+      border-radius: 20px;
+    }
+
+    .panel-top { margin-bottom: 10px; }
+    .panel-kicker { font-size: 9px; }
+    .live-pill { font-size: 7px; padding: 4px 7px; }
+    .modes { gap: 6px; }
+    .mode-option { padding: 9px 11px; grid-template-columns: 18px 1fr auto; gap: 10px; }
+    .mode-name { font-size: 13px; }
+    .mode-desc { margin-top: 2px; font-size: 9px; }
+    .mode-mult { padding: 2px 5px; font-size: 9px; }
+
+    .review-callout { margin-top: 8px; padding: 8px 9px; border-radius: 11px; }
+    .review-callout-icon { width: 28px; height: 28px; font-size: 13px; }
+    .review-callout-copy strong { font-size: 10px; }
+    .review-callout-btn { padding: 7px 9px; }
+    .daily-card { margin-top: 6px; padding: 8px 9px; border-radius: 11px; }
+    .daily-card-icon { width: 28px; height: 28px; font-size: 14px; }
+    .daily-card-copy strong { font-size: 9px; }
+    .daily-card-cta { font-size: 8px; }
+    .level-line { margin-top: 6px; padding: 7px 9px; border-radius: 10px; }
+    .level-copy strong { font-size: 10px; }
+    .level-copy span { font-size: 7px; }
+    .level-track { height: 6px; }
+    .level-xp { font-size: 7px; }
+    .best-line { margin: 8px 2px 6px; padding-top: 8px; font-size: 9px; }
+    .start-btn { padding: 12px 14px; border-radius: 11px; font-size: 13px; }
+    .panel-note { display: none; }
+    .site-footer { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after {
