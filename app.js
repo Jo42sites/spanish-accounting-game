@@ -1634,7 +1634,8 @@
         signal: controller.signal
       }));
       const contentType = response.headers.get("content-type") || "";
-      const data = contentType.indexOf("application/json") !== -1 ? await response.json() : null;
+      const hasBody = response.status !== 204 && response.status !== 205;
+      const data = hasBody && contentType.indexOf("application/json") !== -1 ? await response.json() : null;
 
       if (!response.ok) {
         if (response.status === 401 && auth !== false) {
