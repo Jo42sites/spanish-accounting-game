@@ -2539,6 +2539,7 @@
       }
     });
 
+    el.quizCard.classList.add("is-answered");
     el.feedback.hidden = false;
     el.feedback.className = "feedback pending";
     el.feedbackIcon.textContent = isTimeout ? "!" : "…";
@@ -2854,6 +2855,7 @@
     el.explainText.textContent = "";
     el.nextBtn.disabled = false;
     el.lifelines.hidden = isRemote;
+    el.quizCard.classList.remove("is-answered");
 
     el.counter.textContent = (state.index + 1) + " / " + state.questions.length;
     el.progressFill.style.width = ((state.index / state.questions.length) * 100) + "%";
@@ -3020,6 +3022,7 @@
 
     recordAnswer(question, isCorrect);
     markOptions(question, selectedIndex, isCorrect);
+    el.quizCard.classList.add("is-answered");
     renderFeedback(question, selectedIndex, isCorrect, isTimeout, isSkip, earned);
     updateScore();
     updateStreak();

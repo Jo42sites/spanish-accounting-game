@@ -2291,7 +2291,8 @@
   }
 
   @media (min-width: 861px) {
-    .topbar { min-height: 64px; }
+    .screen { animation: none; }
+    .topbar { height: 64px; min-height: 64px; }
     .brand-mark { width: 40px; height: 40px; }
     .brand-name { font-size: 17px; }
     .brand-sub { font-size: 8px; letter-spacing: .15em; }
@@ -2365,6 +2366,40 @@
     .start-btn { padding: 12px 14px; border-radius: 11px; font-size: 13px; }
     .panel-note { display: none; }
     .site-footer { display: none; }
+
+    #gameView {
+      display: flex;
+      height: calc(100vh - 64px);
+      flex-direction: column;
+      padding: 6px 0 10px;
+    }
+
+    .game-top { margin-bottom: 4px; }
+    .hud { margin-bottom: 8px; }
+    .hud-meta { margin-bottom: 6px; }
+    .quiz-card {
+      display: flex;
+      min-height: 0;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 22px 28px;
+    }
+    .quiz-head { margin-bottom: 10px; }
+    #questionText { margin-bottom: 12px; font-size: clamp(24px, 2.6vw, 32px); }
+    .timer-row { margin-bottom: 12px; }
+    .options { gap: 6px; }
+    .option { grid-template-columns: 28px 1fr auto; gap: 10px; padding: 9px 12px; }
+    .option-letter { width: 26px; height: 26px; font-size: 10px; }
+    .option-text { font-size: 13px; }
+    .lifelines { margin-top: 10px; padding-top: 10px; gap: 6px; }
+    .lifeline { padding: 6px 9px; }
+    .feedback { margin-top: 12px; padding: 14px; }
+    .hint-key { display: none; }
+    .quiz-card.is-answered .options,
+    .quiz-card.is-answered .lifelines { display: none; }
+    .quiz-card.is-answered .feedback { margin-top: 14px; }
+    .quiz-card.is-answered #questionText { margin-bottom: 10px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
