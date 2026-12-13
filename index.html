@@ -6,7 +6,7 @@
 <meta name="description" content="Juego de preguntas para poner a prueba tus conocimientos de contabilidad española: PGC, asientos, IVA, amortizaciones y análisis financiero.">
 <meta name="cuadra-api" content="https://cuadra-api-108s.onrender.com">
 <title>CUADRA — Juego de contabilidad española</title>
-<link rel="stylesheet" href="styles.css?v=20261213b">
+<link rel="stylesheet" href="styles.css?v=20261213c">
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true" hidden=""></canvas>
@@ -42,70 +42,65 @@
     <div class="start-grid">
       <div class="hero">
         <p class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="hero.eyebrow">PGC 2007 · Repaso interactivo</span></p>
-        <h1 data-i18n-html="hero.title">Tu criterio contable, <em>a prueba.</em></h1>
+        <h1 data-i18n-html="hero.title">Contabilidad, <em>a prueba.</em></h1>
         <p class="hero-copy" data-i18n="hero.copy">
-          Asientos, IVA, amortizaciones y análisis. Elige tu ritmo y aprende con cada explicación.
+          Asientos, IVA y análisis. Aprende jugando.
         </p>
 
         <div class="hero-meta" aria-label="Contenido del juego">
           <div><strong>60</strong><span data-i18n="meta.questions">preguntas</span></div>
           <div><strong>6</strong><span data-i18n="meta.areas">áreas</span></div>
           <div><strong>3</strong><span data-i18n="meta.modes">modos</span></div>
-          <div><strong>∞</strong><span data-i18n="meta.games">partidas</span></div>
         </div>
 
       </div>
 
       <aside class="play-panel" aria-label="Configuración de la partida">
-        <div class="panel-top">
-          <span class="panel-kicker" data-i18n="panel.kicker">Prepara tu partida</span>
-          <span class="live-pill" data-i18n="panel.ready">Listo</span>
-        </div>
-
         <div class="modes" id="modes" role="radiogroup" aria-label="Elige un modo de juego">
           <button class="mode-option is-selected" type="button" role="radio" aria-checked="true" data-mode="sprint">
-            <span class="mode-radio" aria-hidden="true"></span>
+            <span class="mode-icon" aria-hidden="true">⚡</span>
             <span class="mode-body">
               <span class="mode-name" data-i18n="mode.sprint.name">Sprint</span>
-              <span class="mode-desc" data-i18n="mode.sprint.desc">10 preguntas · 25 s por pregunta</span>
+              <span class="mode-desc" data-i18n="mode.sprint.desc">10 preguntas · 25 s</span>
             </span>
-            <span class="mode-mult" data-i18n="mode.sprint.mult">×1</span>
           </button>
           <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="examen">
-            <span class="mode-radio" aria-hidden="true"></span>
+            <span class="mode-icon" aria-hidden="true">▤</span>
             <span class="mode-body">
               <span class="mode-name" data-i18n="mode.exam.name">Examen</span>
-              <span class="mode-desc" data-i18n="mode.exam.desc">15 preguntas · 30 s por pregunta</span>
+              <span class="mode-desc" data-i18n="mode.exam.desc">15 preguntas · 30 s</span>
             </span>
-            <span class="mode-mult" data-i18n="mode.exam.mult">×1,25</span>
           </button>
           <button class="mode-option" type="button" role="radio" aria-checked="false" data-mode="experto">
-            <span class="mode-radio" aria-hidden="true"></span>
+            <span class="mode-icon" aria-hidden="true">★</span>
             <span class="mode-body">
               <span class="mode-name" data-i18n="mode.expert.name">Experto</span>
-              <span class="mode-desc" data-i18n="mode.expert.desc">20 preguntas · 15 s por pregunta</span>
+              <span class="mode-desc" data-i18n="mode.expert.desc">20 preguntas · 15 s</span>
             </span>
-            <span class="mode-mult" data-i18n="mode.expert.mult">×1,5</span>
           </button>
         </div>
 
-        <div class="review-callout is-empty" id="reviewCallout">
-          <div class="review-callout-icon" aria-hidden="true">↻</div>
-          <div class="review-callout-copy">
-            <span data-i18n="review.kicker">Repaso de hoy</span>
-            <strong id="reviewCalloutTitle">Todo al día</strong>
+        <div class="today-card is-empty" id="reviewCallout">
+          <div class="today-head">
+            <span data-i18n="today.kicker">Hoy</span>
           </div>
-          <button class="review-callout-btn" id="reviewBtn" type="button" disabled>Repasar</button>
+          <button class="today-row today-daily" id="dailyCard" type="button" hidden>
+            <span class="today-icon" aria-hidden="true">★</span>
+            <span class="today-body">
+              <strong data-i18n="daily.kicker">Reto diario</strong>
+              <span id="dailyTitle">Cargando…</span>
+            </span>
+            <span class="today-cta" id="dailyCta">Jugar</span>
+          </button>
+          <button class="today-row today-review" id="reviewBtn" type="button" disabled>
+            <span class="today-icon" aria-hidden="true">↻</span>
+            <span class="today-body">
+              <strong data-i18n="review.kicker">Repaso</strong>
+              <span id="reviewCalloutTitle">Todo al día</span>
+            </span>
+            <span class="today-cta" id="reviewCta">Repasar</span>
+          </button>
         </div>
-
-        <button class="daily-card" id="dailyCard" type="button" hidden>
-          <span class="daily-card-icon" aria-hidden="true">★</span>
-          <span class="daily-card-copy">
-            <span data-i18n="daily.kicker">Reto diario</span>
-            <strong id="dailyTitle">Cargando…</strong>
-          </span>
-          <span class="daily-card-cta" id="dailyCta">Jugar →</span>
-        </button>
 
         <div class="level-line" aria-label="Nivel de jugador">
           <div class="level-copy">
@@ -116,7 +111,7 @@
           <span class="level-xp" id="levelXp">0 / 300 XP</span>
         </div>
 
-        <div class="best-line">
+        <div class="best-line" hidden>
           <span id="bestModeLabel">Récord en Sprint</span>
           <strong id="bestValue">—</strong>
         </div>
@@ -385,7 +380,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20261213b"></script>
+<script src="app.js?v=20261213c"></script>
 
 
 </body></html>

@@ -19,6 +19,7 @@ La versión modular está en `index.html`, `styles.css` y `app.js`.
 - Respuestas y opciones barajadas para evitar memorizar posiciones.
 - 3 modos: Sprint (10), Examen (15) y Experto (20).
 - Pregunta final tipo jefe con puntos dobles.
+- Tarjeta “Hoy” que reúne el reto diario y el repaso personal.
 - XP, niveles de jugador y progreso persistente.
 - Temporizador, rachas, comodines 50:50, +10 s y saltar.
 - Progreso local por área, con porcentaje de acierto y preguntas pendientes.

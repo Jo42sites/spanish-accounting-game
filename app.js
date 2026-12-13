@@ -35,12 +35,13 @@
     "nav.league": "League",
     "nav.progress": "Progress",
     "hero.eyebrow": "PGC 2007 · Interactive review",
-    "hero.title": "Your accounting judgment, <em>put to the test.</em>",
-    "hero.copy": "Journal entries, VAT, depreciation and analysis. Choose your pace and learn from every explanation.",
+    "hero.title": "Accounting, <em>put to the test.</em>",
+    "hero.copy": "Journal entries, VAT and analysis. Learn by playing.",
     "meta.questions": "questions",
     "meta.areas": "areas",
     "meta.modes": "modes",
     "meta.games": "games",
+    "today.kicker": "Today",
     "ledger.title": "Sample entry",
     "ledger.account1": "600 Purchases of goods",
     "ledger.account2": "472 VAT receivable",
@@ -49,15 +50,15 @@
     "ledger.credit": "CREDIT",
     "panel.kicker": "Set up your game",
     "panel.ready": "Ready",
-    "mode.sprint.desc": "10 questions · 25 s per question",
+    "mode.sprint.desc": "10 questions · 25 s",
     "mode.exam.name": "Exam",
-    "mode.exam.desc": "15 questions · 30 s per question",
+    "mode.exam.desc": "15 questions · 30 s",
     "mode.exam.mult": "×1.25",
     "mode.expert.name": "Expert",
-    "mode.expert.desc": "20 questions · 15 s per question",
+    "mode.expert.desc": "20 questions · 15 s",
     "mode.expert.mult": "×1.5",
     "panel.note": "Each game shuffles questions, figures and options. Lifelines are used up once spent.",
-    "review.kicker": "Today's review",
+    "review.kicker": "Review",
     "daily.kicker": "Daily challenge",
     "game.home": "← Home",
     "game.streak": "Streak",
@@ -1446,6 +1447,7 @@
     reviewCallout: document.getElementById("reviewCallout"),
     reviewCalloutTitle: document.getElementById("reviewCalloutTitle"),
     reviewBtn: document.getElementById("reviewBtn"),
+    reviewCta: document.getElementById("reviewCta"),
     lifelines: document.querySelector(".lifelines"),
     soundBtn: document.getElementById("soundBtn"),
     soundLabel: document.getElementById("soundLabel"),
@@ -1732,23 +1734,20 @@
   function renderDailyCard() {
     if (!API_ENABLED) return;
     if (!state.player) {
-      el.dailyTitle.textContent = t("Elige tu nombre para jugar", "Choose your name to play");
-      el.dailyCta.textContent = t("Entrar →", "Join →");
+      el.dailyTitle.textContent = t("Elige tu nombre", "Choose your name");
+      el.dailyCta.textContent = t("Entrar", "Join");
       return;
     }
     const status = state.dailyStatus;
     if (status && status.completed) {
       el.dailyTitle.textContent = t(
-        "Hoy: " + status.score + " pts · " + status.correct + "/" + status.total,
-        "Today: " + status.score + " pts · " + status.correct + "/" + status.total
+        status.score + " pts · " + status.correct + "/" + status.total,
+        status.score + " pts · " + status.correct + "/" + status.total
       );
-      el.dailyCta.textContent = t("Ver ranking →", "View ranking →");
+      el.dailyCta.textContent = t("Ranking", "Ranking");
     } else {
-      el.dailyTitle.textContent = t(
-        "10 preguntas · mismo reto para todos",
-        "10 questions · same challenge for everyone"
-      );
-      el.dailyCta.textContent = t("Jugar →", "Play →");
+      el.dailyTitle.textContent = t("10 preguntas · 1 intento", "10 questions · 1 attempt");
+      el.dailyCta.textContent = t("Jugar", "Play");
     }
   }
 
@@ -2151,14 +2150,12 @@
 
     el.reviewCallout.classList.toggle("is-empty", due === 0);
     el.reviewCalloutTitle.textContent = due === 0
-      ? t("Todo al día", "All caught up")
+      ? t("Nada pendiente", "Nothing due")
       : isEnglish()
-        ? due + (due === 1 ? " concept due" : " concepts due")
-        : due + (due === 1 ? " concepto pendiente" : " conceptos pendientes");
+        ? due + (due === 1 ? " due" : " due")
+        : due + (due === 1 ? " pendiente" : " pendientes");
     el.reviewBtn.disabled = due === 0;
-    el.reviewBtn.textContent = due === 0
-      ? t("Repasar", "Review")
-      : t("Repasar (" + due + ")", "Review (" + due + ")");
+    el.reviewCta.textContent = due === 0 ? "" : t("Repasar", "Review");
     el.progressBtn.setAttribute("aria-label", due > 0
       ? t("Progreso. " + due + " conceptos pendientes de repaso.", "Progress. " + due + " concepts due for review.")
       : t("Progreso", "Progress"));

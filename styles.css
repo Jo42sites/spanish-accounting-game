@@ -444,6 +444,30 @@
     content: "";
   }
 
+  .mode-option {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .mode-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--muted);
+    font-family: var(--font-display);
+    font-size: 15px;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+
+  .mode-option.is-selected .mode-icon {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+  }
+
   .mode-name {
     display: flex;
     align-items: center;
@@ -543,6 +567,107 @@
     color: var(--muted);
     font-family: var(--font-mono);
     font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .today-card {
+    display: grid;
+    gap: 4px;
+    margin-top: 10px;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+  }
+
+  .today-head {
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 0 3px;
+  }
+
+  .today-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 9px;
+    align-items: center;
+    width: 100%;
+    padding: 7px 5px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background .18s, opacity .18s;
+  }
+
+  .today-row + .today-row {
+    border-top: 1px dashed var(--line);
+    border-radius: 0 0 9px 9px;
+  }
+
+  .today-daily[hidden] + .today-review {
+    border-top: 0;
+  }
+
+  .today-row:hover:not(:disabled) { background: #f0f6f2; }
+
+  .today-row:disabled {
+    cursor: default;
+    opacity: .5;
+  }
+
+  .today-icon {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .today-daily .today-icon {
+    background: #e6f1e9;
+    color: var(--green-2);
+  }
+
+  .today-review .today-icon {
+    background: #f7ecd0;
+    color: var(--gold);
+  }
+
+  .today-body {
+    min-width: 0;
+  }
+
+  .today-body strong {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  .today-body span {
+    display: block;
+    overflow: hidden;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .today-cta {
+    color: var(--green-2);
+    font-size: 8px;
+    font-weight: 900;
     white-space: nowrap;
   }
 
@@ -2344,19 +2469,18 @@
     .panel-kicker { font-size: 9px; }
     .live-pill { font-size: 7px; padding: 4px 7px; }
     .modes { gap: 6px; }
-    .mode-option { padding: 9px 11px; grid-template-columns: 18px 1fr auto; gap: 10px; }
+    .mode-option { padding: 9px 11px; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+    .mode-icon { width: 28px; height: 28px; font-size: 13px; }
     .mode-name { font-size: 13px; }
     .mode-desc { margin-top: 2px; font-size: 9px; }
-    .mode-mult { padding: 2px 5px; font-size: 9px; }
 
-    .review-callout { margin-top: 8px; padding: 8px 9px; border-radius: 11px; }
-    .review-callout-icon { width: 28px; height: 28px; font-size: 13px; }
-    .review-callout-copy strong { font-size: 10px; }
-    .review-callout-btn { padding: 7px 9px; }
-    .daily-card { margin-top: 6px; padding: 8px 9px; border-radius: 11px; }
-    .daily-card-icon { width: 28px; height: 28px; font-size: 14px; }
-    .daily-card-copy strong { font-size: 9px; }
-    .daily-card-cta { font-size: 8px; }
+    .today-card { margin-top: 6px; padding: 7px; border-radius: 11px; gap: 2px; }
+    .today-head { padding: 0 3px; font-size: 7px; }
+    .today-row { grid-template-columns: 26px minmax(0, 1fr) auto; gap: 7px; padding: 5px 4px; }
+    .today-icon { width: 25px; height: 25px; font-size: 12px; }
+    .today-body strong { font-size: 8px; }
+    .today-body span { margin-top: 1px; font-size: 8px; }
+    .today-cta { font-size: 7px; }
     .level-line { margin-top: 6px; padding: 7px 9px; border-radius: 10px; }
     .level-copy strong { font-size: 10px; }
     .level-copy span { font-size: 7px; }
