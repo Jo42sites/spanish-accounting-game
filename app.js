@@ -1626,7 +1626,7 @@
     }
 
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
 
     try {
       const response = await fetch(API_BASE + path, Object.assign({}, requestOptions, {
@@ -1751,16 +1751,19 @@
     if (!confirmed) return;
     try {
       await apiFetch("/api/players/me", { method: "DELETE" });
-      savePlayer(null);
-      state.dailyStatus = null;
-      closeModal("progressModal");
-      updateApiUi();
-      renderDailyCard();
-      updateProgressUI();
-      showToast(t("Perfil borrado", "Profile deleted"));
     } catch (error) {
-      showToast(error.message);
+      if (error.status !== 401) {
+        showToast(error.message);
+        return;
+      }
     }
+    savePlayer(null);
+    state.dailyStatus = null;
+    closeModal("progressModal");
+    updateApiUi();
+    renderDailyCard();
+    updateProgressUI();
+    showToast(t("Perfil borrado", "Profile deleted"));
   }
 
   function updateApiUi() {
