@@ -1508,6 +1508,8 @@
     createChallengeBtnModal: document.getElementById("createChallengeBtnModal"),
     playerModal: document.getElementById("playerModal"),
     playerForm: document.getElementById("playerForm"),
+    playerTitle: document.getElementById("playerTitle"),
+    playerCopy: document.getElementById("playerCopy"),
     nicknameInput: document.getElementById("nicknameInput"),
     playerError: document.getElementById("playerError"),
     playerSubmitBtn: document.getElementById("playerSubmitBtn"),
@@ -1557,6 +1559,7 @@
   let shareTextValue = "";
   let lastFocusedElement = null;
   let playerResolver = null;
+  let playerEditing = false;
   let currentChallenge = null;
 
   function storageGet(key, fallback) {
@@ -1655,15 +1658,27 @@
     }
   }
 
-  function openPlayerModal() {
+  function openPlayerModal(editing) {
     if (!API_ENABLED) return Promise.resolve(null);
-    if (state.player && state.player.token) return Promise.resolve(state.player);
+    const edit = Boolean(editing && state.player && state.player.token);
+    if (!edit && state.player && state.player.token) return Promise.resolve(state.player);
 
     return new Promise((resolve) => {
+      playerEditing = edit;
       playerResolver = resolve;
       el.playerError.hidden = true;
       el.playerError.textContent = "";
-      el.nicknameInput.value = "";
+      el.nicknameInput.value = edit ? state.player.nickname : "";
+      el.playerTitle.textContent = edit
+        ? t("Editar nombre", "Edit name")
+        : t("Elige tu nombre", "Choose your name");
+      el.playerCopy.textContent = edit
+        ? t("Cambia el nombre que aparece en la liga y los retos.", "Change the name shown in the league and challenges.")
+        : t("Tu nombre aparecerá en la liga y en los retos. No necesitas contraseña: este navegador guarda tu identidad.",
+            "Your name will appear in the league and challenges. No password needed: this browser stores your identity.");
+      el.playerSubmitBtn.textContent = edit
+        ? t("Guardar cambios", "Save changes")
+        : t("Guardar nombre", "Save name");
       el.playerSubmitBtn.disabled = false;
       openModal("playerModal");
       window.setTimeout(() => el.nicknameInput.focus(), 80);
@@ -1676,7 +1691,7 @@
       return null;
     }
     if (state.player && state.player.token) return state.player;
-    return openPlayerModal();
+    return openPlayerModal(false);
   }
 
   async function handlePlayerSubmit(event) {
@@ -1690,22 +1705,32 @@
 
     el.playerSubmitBtn.disabled = true;
     el.playerError.hidden = true;
+    const editing = playerEditing && state.player;
     try {
-      const data = await apiFetch("/api/players", {
-        method: "POST",
+      const data = await apiFetch(editing ? "/api/players/me" : "/api/players", {
+        method: editing ? "PATCH" : "POST",
         body: JSON.stringify({ nickname: nickname })
-      }, false);
-      const player = {
-        id: data.player.id,
-        nickname: data.player.nickname,
-        token: data.token
-      };
+      }, !editing);
+      let player;
+      if (editing) {
+        player = Object.assign({}, state.player, { nickname: data.player.nickname });
+      } else {
+        player = {
+          id: data.player.id,
+          nickname: data.player.nickname,
+          token: data.token
+        };
+      }
       savePlayer(player);
+      playerEditing = false;
       const resolve = playerResolver;
       playerResolver = null;
       closeModal("playerModal");
       if (resolve) resolve(player);
-      showToast(t("Hola, " + player.nickname, "Hi, " + player.nickname));
+      showToast(editing
+        ? t("Nombre actualizado", "Name updated")
+        : t("Hola, " + player.nickname, "Hi, " + player.nickname));
+      if (editing && !el.progressModal.hidden) renderProgressModal();
       refreshDailyStatus();
     } catch (error) {
       el.playerError.textContent = error.status === 409
@@ -1714,6 +1739,27 @@
       el.playerError.hidden = false;
     } finally {
       el.playerSubmitBtn.disabled = false;
+    }
+  }
+
+  async function deletePlayerAccount() {
+    if (!state.player) return;
+    const confirmed = window.confirm(t(
+      "¿Borrar tu nombre y todos tus resultados de la liga? Esta acción no se puede deshacer.",
+      "Delete your name and all league results? This cannot be undone."
+    ));
+    if (!confirmed) return;
+    try {
+      await apiFetch("/api/players/me", { method: "DELETE" });
+      savePlayer(null);
+      state.dailyStatus = null;
+      closeModal("progressModal");
+      updateApiUi();
+      renderDailyCard();
+      updateProgressUI();
+      showToast(t("Perfil borrado", "Profile deleted"));
+    } catch (error) {
+      showToast(error.message);
     }
   }
 
@@ -1739,12 +1785,12 @@
     const status = state.dailyStatus;
     if (status && status.completed) {
       el.dailyTitle.textContent = t(
-        status.score + " pts · " + status.correct + "/" + status.total,
-        status.score + " pts · " + status.correct + "/" + status.total
+        "Mejor: " + status.score + " pts · " + status.attempts + (status.attempts === 1 ? " intento" : " intentos"),
+        "Best: " + status.score + " pts · " + status.attempts + (status.attempts === 1 ? " try" : " tries")
       );
-      el.dailyCta.textContent = t("Ranking", "Ranking");
+      el.dailyCta.textContent = t("Jugar otra vez", "Play again");
     } else {
-      el.dailyTitle.textContent = t("10 preguntas · 1 intento", "10 questions · 1 attempt");
+      el.dailyTitle.textContent = t("10 preguntas · intentos ilimitados", "10 questions · unlimited tries");
       el.dailyCta.textContent = t("Jugar", "Play");
     }
   }
@@ -1771,10 +1817,6 @@
     if (!API_ENABLED) return;
     const player = await ensurePlayer();
     if (!player) return;
-    if (state.dailyStatus && state.dailyStatus.completed) {
-      openLeagueModal("daily");
-      return;
-    }
     try {
       const data = await apiFetch("/api/daily/start", {
         method: "POST",
@@ -2216,7 +2258,17 @@
       achievementCardHTML(achievement, Boolean(progress.achievements[achievement.id]))
     ).join("");
 
-    el.progressContent.innerHTML = (
+    const playerCard = state.player ? (
+      '<div class="player-card">' +
+        '<div><span>' + t("Jugador", "Player") + '</span><strong>' + escapeHTML(state.player.nickname) + '</strong></div>' +
+        '<div class="player-card-actions">' +
+          '<button class="btn-secondary" type="button" id="editPlayerBtn">' + t("Editar", "Edit") + '</button>' +
+          '<button class="btn-secondary danger" type="button" id="deletePlayerBtn">' + t("Borrar", "Delete") + '</button>' +
+        '</div>' +
+      '</div>'
+    ) : "";
+
+    el.progressContent.innerHTML = playerCard + (
       '<div class="progress-stats">' +
         '<div class="progress-stat"><strong>' + formatScore(progress.totalAnswered) + '</strong><span>' + t("Respuestas", "Answers") + '</span></div>' +
         '<div class="progress-stat"><strong>' + accuracy + '%</strong><span>' + t("Acierto global", "Overall accuracy") + '</span></div>' +
@@ -2234,6 +2286,10 @@
       '<div class="achievement-grid">' + achievementCards + '</div>'
     );
 
+    const editPlayerBtn = el.progressContent.querySelector("#editPlayerBtn");
+    if (editPlayerBtn) editPlayerBtn.addEventListener("click", () => openPlayerModal(true));
+    const deletePlayerBtn = el.progressContent.querySelector("#deletePlayerBtn");
+    if (deletePlayerBtn) deletePlayerBtn.addEventListener("click", deletePlayerAccount);
   }
 
   function openModal(id) {
@@ -2250,10 +2306,13 @@
     const modal = document.getElementById(id);
     if (!modal) return;
     modal.hidden = true;
-    if (id === "playerModal" && playerResolver) {
-      const resolve = playerResolver;
-      playerResolver = null;
-      resolve(null);
+    if (id === "playerModal") {
+      playerEditing = false;
+      if (playerResolver) {
+        const resolve = playerResolver;
+        playerResolver = null;
+        resolve(null);
+      }
     }
     if (!document.querySelector(".modal:not([hidden])")) {
       document.body.classList.remove("modal-open");

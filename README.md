@@ -19,7 +19,8 @@ La versión modular está en `index.html`, `styles.css` y `app.js`.
 - Respuestas y opciones barajadas para evitar memorizar posiciones.
 - 3 modos: Sprint (10), Examen (15) y Experto (20).
 - Pregunta final tipo jefe con puntos dobles.
-- Reto diario con acceso al banco completo de 60 preguntas.
+- Reto diario con intentos ilimitados y acceso al banco completo de 60 preguntas.
+- Edición y borrado del nombre desde el panel de progreso.
 - XP, niveles de jugador y progreso persistente.
 - Temporizador, rachas, comodines 50:50, +10 s y saltar.
 - Progreso local por área y porcentaje de acierto.
@@ -30,7 +31,7 @@ La versión modular está en `index.html`, `styles.css` y `app.js`.
 Con la API configurada se añaden:
 
 - Liga semanal e histórica por modo.
-- Reto diario con el mismo cuestionario para todo el equipo.
+- Reto diario con intentos ilimitados y clasificación diaria.
 - Enlaces de retos asíncronos entre compañeros.
 - Publicación de resultados en la liga.
 - Aviso diario del reto en Slack.
@@ -104,8 +105,9 @@ local, si no defines `DATABASE_URL`, usa SQLite con WAL.
 
 ## Reto diario y Slack
 
-El reto diario se genera en el servidor a las 00:00 de `Europe/Madrid` y es el
-mismo para todos. Cada jugador tiene un intento.
+El reto diario se genera en el servidor y cambia de preguntas en cada intento.
+Se puede repetir tantas veces como se quiera; la clasificación diaria conserva
+la mejor puntuación de cada jugador.
 
 El repositorio incluye el workflow `.github/workflows/slack-daily.yml`, que
 publica el reto de lunes a viernes a las 07:00 UTC. Solo necesita el secreto de
@@ -143,6 +145,8 @@ cd server
 | Método | Ruta | Uso |
 | --- | --- | --- |
 | `POST` | `/api/players` | Crear jugador anónimo |
+| `PATCH` | `/api/players/me` | Editar el nombre |
+| `DELETE` | `/api/players/me` | Borrar el jugador y sus resultados |
 | `POST` | `/api/scores` | Publicar resultado local |
 | `GET` | `/api/leaderboard` | Liga semanal/histórica por modo |
 | `GET` | `/api/daily/status` | Estado del reto diario |

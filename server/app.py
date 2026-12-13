@@ -42,12 +42,16 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
 
 class PlayerCreate(BaseModel):
+    nickname: str = Field(min_length=2, max_length=24)
+
+
+class PlayerUpdate(BaseModel):
     nickname: str = Field(min_length=2, max_length=24)
 
 
@@ -242,11 +246,19 @@ def ranked_entries(rows, limit, player_id=None):
 def daily_leaderboard_rows(connection, challenge_date):
     return connection.execute(
         """
-        SELECT p.nickname, ds.player_id, ds.score, ds.correct, ds.total, ds.submitted_at AS created_at
-        FROM daily_sessions ds
-        JOIN players p ON p.id = ds.player_id
-        WHERE ds.challenge_date = ? AND ds.submitted = 1
-        ORDER BY ds.score DESC, ds.correct DESC, ds.submitted_at ASC
+        SELECT nickname, player_id, score, correct, total, created_at
+        FROM (
+          SELECT p.nickname, da.player_id, da.score, da.correct, da.total, da.submitted_at AS created_at,
+                 ROW_NUMBER() OVER (
+                   PARTITION BY da.player_id
+                   ORDER BY da.score DESC, da.correct DESC, da.submitted_at ASC
+                 ) AS best_rank
+          FROM daily_attempts da
+          JOIN players p ON p.id = da.player_id
+          WHERE da.challenge_date = ? AND da.submitted = 1
+        )
+        WHERE best_rank = 1
+        ORDER BY score DESC, correct DESC, created_at ASC
         """,
         (challenge_date,),
     ).fetchall()
@@ -321,6 +333,29 @@ def create_player(payload: PlayerCreate):
         "player": {"id": player_id, "nickname": nickname},
         "token": token,
     }
+
+
+@app.patch("/api/players/me")
+def update_player(payload: PlayerUpdate, player=Depends(current_player)):
+    nickname = normalize_nickname(payload.nickname)
+    with get_connection() as connection:
+        try:
+            connection.execute(
+                "UPDATE players SET nickname = ?, nickname_key = ? WHERE id = ?",
+                (nickname, nickname.casefold(), player["id"]),
+            )
+        except Exception as error:
+            if is_integrity_error(error):
+                raise HTTPException(status_code=409, detail="Ese nombre ya está en uso. Elige otro.")
+            raise
+    return {"player": {"id": player["id"], "nickname": nickname}}
+
+
+@app.delete("/api/players/me", status_code=204)
+def delete_player(player=Depends(current_player)):
+    with get_connection() as connection:
+        connection.execute("DELETE FROM players WHERE id = ?", (player["id"],))
+    return None
 
 
 @app.get("/api/me")
@@ -430,21 +465,30 @@ def daily_leaderboard(
 def daily_status(player=Depends(current_player)):
     target_date = today_local()
     with get_connection() as connection:
-        session = connection.execute(
-            "SELECT * FROM daily_sessions WHERE player_id = ? AND challenge_date = ?",
+        best = connection.execute(
+            """
+            SELECT * FROM daily_attempts
+            WHERE player_id = ? AND challenge_date = ? AND submitted = 1
+            ORDER BY score DESC, correct DESC, submitted_at ASC
+            LIMIT 1
+            """,
             (player["id"], target_date),
         ).fetchone()
+        attempts_count = connection.execute(
+            "SELECT COUNT(*) AS count FROM daily_attempts WHERE player_id = ? AND challenge_date = ? AND submitted = 1",
+            (player["id"], target_date),
+        ).fetchone()["count"]
         rows = daily_leaderboard_rows(connection, target_date)
     entries, mine = ranked_entries(rows, 10, player["id"])
     return {
         "date": target_date,
-        "completed": bool(session and session["submitted"]),
-        "started": bool(session),
-        "score": session["score"] if session else None,
-        "correct": session["correct"] if session else None,
-        "total": session["total"] if session else 10,
+        "completed": attempts_count > 0,
+        "started": attempts_count > 0,
+        "score": best["score"] if best else None,
+        "correct": best["correct"] if best else None,
+        "total": best["total"] if best else 10,
         "rank": mine["rank"] if mine else None,
-        "attempts": len(rows),
+        "attempts": attempts_count,
         "leaderboard": entries,
     }
 
@@ -454,41 +498,30 @@ def daily_start(payload: DailyStart = Body(default=DailyStart()), player=Depends
     if payload.lang not in ("es", "en"):
         raise HTTPException(status_code=422, detail="Idioma no válido.")
     target_date = today_local()
+    session_id = secrets.token_urlsafe(24)
+    questions = generate_questions(
+        "daily-" + target_date + "-" + secrets.token_hex(8),
+        10,
+        payload.lang,
+    )
     with get_connection() as connection:
-        existing = connection.execute(
-            "SELECT * FROM daily_sessions WHERE player_id = ? AND challenge_date = ?",
-            (player["id"], target_date),
-        ).fetchone()
-        if existing and existing["submitted"]:
-            raise HTTPException(
-                status_code=409,
-                detail={"code": "daily_completed", "message": "You have already completed today's challenge." if payload.lang == "en" else "Ya has completado el reto de hoy."},
-            )
-        if existing is None:
-            questions = get_or_create_daily_set(connection, target_date, payload.lang)
-            session_id = secrets.token_urlsafe(24)
-            connection.execute(
-                """
-                INSERT INTO daily_sessions
-                  (id, player_id, challenge_date, questions_json, created_at)
-                VALUES (?, ?, ?, ?, ?)
-                """,
-                (
-                    session_id,
-                    player["id"],
-                    target_date,
-                    json.dumps(questions, ensure_ascii=False),
-                    iso_now(),
-                ),
-            )
-            existing = connection.execute(
-                "SELECT * FROM daily_sessions WHERE id = ?",
-                (session_id,),
-            ).fetchone()
-
-        questions = json.loads(existing["questions_json"])
+        connection.execute(
+            """
+            INSERT INTO daily_attempts
+              (id, player_id, challenge_date, lang, questions_json, created_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                session_id,
+                player["id"],
+                target_date,
+                payload.lang,
+                json.dumps(questions, ensure_ascii=False),
+                iso_now(),
+            ),
+        )
     return {
-        "session_id": existing["id"],
+        "session_id": session_id,
         "date": target_date,
         "total": len(questions),
         "questions": public_questions(questions),
@@ -500,13 +533,13 @@ def daily_submit(payload: AnswerSubmit, player=Depends(current_player)):
     target_date = today_local()
     with get_connection() as connection:
         session = connection.execute(
-            "SELECT * FROM daily_sessions WHERE id = ? AND player_id = ?",
+            "SELECT * FROM daily_attempts WHERE id = ? AND player_id = ?",
             (payload.session_id, player["id"]),
         ).fetchone()
         if session is None:
-            raise HTTPException(status_code=404, detail="Sesión de reto diario no encontrada.")
+            raise HTTPException(status_code=404, detail="Intento de reto diario no encontrado.")
         if session["submitted"]:
-            raise HTTPException(status_code=409, detail="Este reto diario ya está enviado.")
+            raise HTTPException(status_code=409, detail="Este intento ya está enviado.")
         if session["challenge_date"] != target_date:
             raise HTTPException(status_code=409, detail="Este reto ya no está activo.")
 
@@ -516,7 +549,7 @@ def daily_submit(payload: AnswerSubmit, player=Depends(current_player)):
         submitted_at = iso_now()
         connection.execute(
             """
-            UPDATE daily_sessions
+            UPDATE daily_attempts
             SET submitted = 1, score = ?, correct = ?, total = ?, max_streak = ?,
                 duration_ms = ?, submitted_at = ?
             WHERE id = ?

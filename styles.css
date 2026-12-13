@@ -1838,6 +1838,56 @@
     background: var(--paper-deep);
   }
 
+  .player-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+
+  .player-card > div:first-child span {
+    display: block;
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .player-card > div:first-child strong {
+    display: block;
+    margin-top: 2px;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+
+  .player-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .player-card-actions .btn-secondary {
+    padding: 8px 10px;
+    font-size: 9px;
+    text-decoration: none;
+  }
+
+  .btn-secondary.danger {
+    border-color: #e4c1c7;
+    color: var(--red);
+  }
+
+  .btn-secondary.danger:hover {
+    border-color: var(--red);
+    background: #fdf0f2;
+  }
+
   .progress-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

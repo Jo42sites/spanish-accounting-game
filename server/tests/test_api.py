@@ -68,7 +68,7 @@ def test_score_and_leaderboard(client, player):
     assert body["entries"][0]["score"] == 900
 
 
-def test_daily_challenge_is_one_attempt(client, player):
+def test_daily_challenge_allows_multiple_attempts(client, player):
     status = client.get("/api/daily/status", headers=player["headers"]).json()
     assert status["completed"] is False
 
@@ -80,24 +80,40 @@ def test_daily_challenge_is_one_attempt(client, player):
 
     second = client.post("/api/daily/start", headers=player["headers"])
     assert second.status_code == 200
-    assert second.json()["session_id"] == first_body["session_id"]
+    assert second.json()["session_id"] != first_body["session_id"]
 
     answers = [None] * first_body["total"]
-    submitted = client.post(
-        "/api/daily/submit",
-        headers=player["headers"],
-        json={"session_id": first_body["session_id"], "answers": answers},
-    )
-    assert submitted.status_code == 200
-    assert submitted.json()["total"] == 10
-    assert submitted.json()["score"] == 0
-
-    again = client.post("/api/daily/start", headers=player["headers"])
-    assert again.status_code == 409
+    for attempt in (first_body, second.json()):
+        submitted = client.post(
+            "/api/daily/submit",
+            headers=player["headers"],
+            json={"session_id": attempt["session_id"], "answers": answers},
+        )
+        assert submitted.status_code == 200
+        assert submitted.json()["score"] == 0
 
     status = client.get("/api/daily/status", headers=player["headers"]).json()
     assert status["completed"] is True
+    assert status["attempts"] == 2
     assert status["rank"] == 1
+
+
+def test_player_can_edit_and_delete_name(client):
+    registered = client.post("/api/players", json={"nickname": "Editable Player"})
+    assert registered.status_code == 201
+    headers = {"Authorization": "Bearer " + registered.json()["token"]}
+
+    updated = client.patch("/api/players/me", headers=headers, json={"nickname": "Renamed Player"})
+    assert updated.status_code == 200
+    assert updated.json()["player"]["nickname"] == "Renamed Player"
+
+    me = client.get("/api/me", headers=headers)
+    assert me.status_code == 200
+    assert me.json()["player"]["nickname"] == "Renamed Player"
+
+    deleted = client.delete("/api/players/me", headers=headers)
+    assert deleted.status_code == 204
+    assert client.get("/api/me", headers=headers).status_code == 401
 
 
 def test_english_daily_and_challenge(client):

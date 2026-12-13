@@ -62,6 +62,26 @@ CREATE TABLE IF NOT EXISTS daily_sessions (
   UNIQUE(player_id, challenge_date)
 );
 
+CREATE TABLE IF NOT EXISTS daily_attempts (
+  id TEXT PRIMARY KEY,
+  player_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  challenge_date TEXT NOT NULL,
+  lang TEXT NOT NULL DEFAULT 'es',
+  questions_json TEXT NOT NULL,
+  submitted INTEGER NOT NULL DEFAULT 0,
+  score INTEGER,
+  correct INTEGER,
+  total INTEGER,
+  max_streak INTEGER,
+  duration_ms INTEGER,
+  created_at TEXT NOT NULL,
+  submitted_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_daily_attempts_date
+  ON daily_attempts(challenge_date);
+CREATE INDEX IF NOT EXISTS idx_daily_attempts_player
+  ON daily_attempts(player_id);
+
 CREATE TABLE IF NOT EXISTS challenges (
   code TEXT PRIMARY KEY,
   creator_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
@@ -135,6 +155,26 @@ CREATE TABLE IF NOT EXISTS daily_sessions (
   submitted_at TEXT,
   UNIQUE(player_id, challenge_date)
 );
+
+CREATE TABLE IF NOT EXISTS daily_attempts (
+  id TEXT PRIMARY KEY,
+  player_id TEXT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+  challenge_date TEXT NOT NULL,
+  lang TEXT NOT NULL DEFAULT 'es',
+  questions_json TEXT NOT NULL,
+  submitted INTEGER NOT NULL DEFAULT 0,
+  score INTEGER,
+  correct INTEGER,
+  total INTEGER,
+  max_streak INTEGER,
+  duration_ms INTEGER,
+  created_at TEXT NOT NULL,
+  submitted_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_daily_attempts_date
+  ON daily_attempts(challenge_date);
+CREATE INDEX IF NOT EXISTS idx_daily_attempts_player
+  ON daily_attempts(player_id);
 
 CREATE TABLE IF NOT EXISTS challenges (
   code TEXT PRIMARY KEY,
